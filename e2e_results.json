@@ -926,11 +926,11 @@
     }
   ],
   "db_records": {
-    "client_user_id": "6ae8b5c6405c7cb461ecec38",
-    "freelancer_user_id": "6ae8b5c6405c7cb461ecec39",
-    "job_id": "6ae8b5c7405c7cb461ecec3b",
-    "proposal_id": "6ae8b5c7405c7cb461ecec3c",
-    "contract_id": "6ae8b5c8405c7cb461ecec3e",
+    "client_user_id": "6ae8bdc38b8d9cf377cc67db",
+    "freelancer_user_id": "6ae8bdc38b8d9cf377cc67dc",
+    "job_id": "6ae8bdc48b8d9cf377cc67de",
+    "proposal_id": "6ae8bdc48b8d9cf377cc67df",
+    "contract_id": "6ae8bdc48b8d9cf377cc67e1",
     "users_count": 3,
     "freelancer_profiles_count": 1,
     "jobs_count": 1,

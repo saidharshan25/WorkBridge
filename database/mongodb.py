@@ -129,6 +129,11 @@ def ensure_indexes() -> None:
     if _db is None:
         return
     try:
+        # Users indexes
+        users = _db["users"]
+        users.create_index("email", unique=True)
+        users.create_index("username", unique=True)
+
         # Jobs indexes
         jobs = _db["jobs"]
         jobs.create_index("client_id")

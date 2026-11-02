@@ -35,7 +35,7 @@ WorkBridge enables seamless collaboration between:
 | **Frontend** | Jinja2, Vanilla CSS, Vanilla JS | Design system in `static/css/style.css` |
 | **Authentication** | Flask Sessions + Werkzeug | Scrypt/PBKDF2 password hashing |
 | **Security** | Flask-WTF CSRFProtect | Automated CSRF protection on forms and APIs |
-| **Testing** | Pytest 9.1 | 95 automated unit, integration, and E2E tests |
+| **Testing** | Pytest 9.1 | 96 automated unit, integration, and E2E tests |
 | **Production WSGI**| Gunicorn 22.0 | Multi-worker process model with Docker support |
 
 ---
@@ -137,13 +137,16 @@ gunicorn "app:create_app()" --workers 4 --threads 2 --bind 0.0.0.0:5000
 
 ## 10. Automated Testing
 
-WorkBridge features **95 passing automated tests**:
+WorkBridge features **96 passing automated tests** with 100% test pass rate:
 ```powershell
 # Run entire test suite
-.\venv\Scripts\pytest -v
+pytest -v
+
+# Run multi-role end-to-end marketplace workflow
+python e2e_workflow.py
 
 # Run specific Phase 6 security & E2E suite
-.\venv\Scripts\pytest tests/test_phase6_security_e2e_readiness.py -v
+pytest tests/test_phase6_security_e2e_readiness.py -v
 ```
 Detailed test documentation is in [`docs/TESTING.md`](file:///d:/Workbridge/docs/TESTING.md).
 
