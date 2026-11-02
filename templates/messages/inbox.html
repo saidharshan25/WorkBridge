@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Messages — WorkBridge{% endblock %}
+{% block meta_description %}Your WorkBridge conversations with freelancers and clients.{% endblock %}
+{% block body_class %}page-messages{% endblock %}
+
+{% block content %}
+<section class="messages-section" aria-label="Inbox" style="padding: var(--space-10) 0 var(--space-16); background: var(--bg); min-height: 80vh;">
+  <div class="container" style="max-width: 860px;">
+
+    <!-- Page Header -->
+    <div style="margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: 1px solid var(--border);">
+      <div class="badge badge-accent" style="margin-bottom: 4px;">Communication Center</div>
+      <h1 style="font-family: var(--font-serif); font-size: var(--text-2xl); font-weight: 700; color: var(--text-primary); margin: 0;">
+        Direct Messages
+      </h1>
+      <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 2px;">
+        Connect directly with clients and freelancers to discuss contracts and deliverables
+      </p>
+    </div>
+
+    <!-- All / Unread Segmented Toggle -->
+    {% if conversations and conversations|length > 0 %}
+      <div style="margin-bottom: var(--space-5); display: flex; justify-content: space-between; align-items: center;">
+        <div class="segmented segmented--sm" data-toggle-group="inbox-filter" role="tablist" aria-label="Filter conversations">
+          <button
+            type="button"
+            class="segmented__btn is-active"
+            data-target="all"
+            role="tab"
+            aria-selected="true"
+            onclick="
+              document.querySelectorAll('.inbox-card').forEach(c => { c.style.display = 'flex'; });
+            "
+          >
+            All Messages
+            <span class="segmented__badge">{{ conversations|length }}</span>
+          </button>
+          <button
+            type="button"
+            class="segmented__btn"
+            data-target="unread"
+            role="tab"
+            aria-selected="false"
+            onclick="
+              document.querySelectorAll('.inbox-card').forEach(c => {
+                c.style.display = c.classList.contains('inbox-card--unread') ? 'flex' : 'none';
+              });
+            "
+          >
+            Unread Only
+          </button>
+        </div>
+      </div>
+
+      <!-- Conversations List -->
+      <div class="inbox-list" role="list" aria-label="Conversation list" style="display: flex; flex-direction: column; gap: var(--space-3);">
+        {% for convo in conversations %}
+          <a
+            href="{{ url_for('messages.chat', partner_id=convo.partner_id) }}"
+            class="inbox-card {% if convo.unread %}inbox-card--unread{% endif %}"
+            role="listitem"
+            style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-sm); background: {% if convo.unread %}var(--surface){% else %}var(--bg){% endif %}; text-decoration: none; color: inherit; box-shadow: var(--shadow-subtle); transition: background-color var(--transition-fast), border-color var(--transition-fast); {% if convo.unread %}border-left: 3px solid var(--accent);{% endif %}"
+          >
+            <div style="display: flex; align-items: center; gap: var(--space-3); flex: 1; min-width: 0;">
+              <!-- Partner Avatar -->
+              <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--bg-inset); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; flex-shrink: 0; border: 1px solid var(--border);">
+                {{ convo.partner_name[:1].upper() }}
+              </div>
+              
+              <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: 2px;">
+                  <span style="font-weight: 700; font-size: var(--text-sm); color: var(--text-primary);">
+                    {{ convo.partner_name }}
+                  </span>
+                  {% if convo.partner_title %}
+                    <span class="badge" style="font-size: 0.7rem; padding: 1px 6px;">{{ convo.partner_title }}</span>
+                  {% endif %}
+                  {% if convo.created_at %}
+                    <span style="font-size: 0.72rem; color: var(--text-muted); margin-left: auto;">
+                      {{ convo.created_at.strftime('%b %d, %H:%M') if convo.created_at.strftime else convo.created_at }}
+                    </span>
+                  {% endif %}
+                </div>
+
+                <p style="font-size: var(--text-xs); color: var(--text-secondary); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                  {{ convo.last_message }}
+                </p>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0;">
+              {% if convo.unread %}
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent);" title="New message"></span>
+              {% endif %}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted);">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+
+    {% else %}
+      <!-- Empty State -->
+      <div style="text-align: center; padding: var(--space-16) var(--space-4); border: 1px dashed var(--border); border-radius: var(--radius-sm); background: var(--surface);">
+        <div style="width: 48px; height: 48px; margin: 0 auto var(--space-3); color: var(--text-muted);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h2 style="font-size: var(--text-base); font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">
+          No conversations yet
+        </h2>
+        <p style="font-size: var(--text-xs); color: var(--text-secondary); max-width: 420px; margin: 0 auto var(--space-5);">
+          {% if session.get('role') == 'client' %}
+            Find top freelancers on the Explore page and send an inquiry to discuss your project requirements.
+          {% else %}
+            When clients discover your profile and message you, conversations appear right here.
+          {% endif %}
+        </p>
+        <a href="{{ url_for('main.explore') }}" class="btn btn-primary btn-sm">
+          Explore Talent
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,117 @@
+[
+  {
+    "_id": {
+      "$oid": "6a95a87504a55eb072d80305"
+    },
+    "inquiryId": 29,
+    "budget": 3200.0,
+    "clientName": "Acme Corp for User A",
+    "companyName": "Acme User A Corp",
+    "createdAt": {
+      "$date": "2026-08-31T16:14:45.853000"
+    },
+    "deadline": null,
+    "description": "Confidential client data for User A",
+    "email": "acme@example.com",
+    "freelancerId": 44,
+    "phone": "",
+    "projectTitle": "User A Custom Analytics",
+    "status": "new",
+    "updatedAt": {
+      "$date": "2026-08-31T16:14:45.858000"
+    },
+    "userId": 47
+  },
+  {
+    "_id": {
+      "$oid": "6a95a88404a55eb072d8030a"
+    },
+    "inquiryId": 30,
+    "budget": 1500.0,
+    "clientName": "Hyperion Corp",
+    "companyName": "Hyperion Motion",
+    "createdAt": {
+      "$date": "2026-08-31T16:15:00.565000"
+    },
+    "deadline": null,
+    "description": "4K Blender product animation",
+    "email": "contact@hyperion.io",
+    "freelancerId": 46,
+    "phone": "",
+    "projectTitle": "3D Brand Cinematic",
+    "status": "new",
+    "updatedAt": {
+      "$date": "2026-08-31T16:15:00.572000"
+    },
+    "userId": 49
+  },
+  {
+    "_id": {
+      "$oid": "6a964aa704a55eb072d8031b"
+    },
+    "inquiryId": 34,
+    "budget": 3200.0,
+    "clientName": "Acme Corp for User A",
+    "companyName": "Acme User A Corp",
+    "createdAt": {
+      "$date": "2026-09-01T03:46:47.584000"
+    },
+    "deadline": null,
+    "description": "Confidential client data for User A",
+    "email": "acme@example.com",
+    "freelancerId": 52,
+    "phone": "",
+    "projectTitle": "User A Custom Analytics",
+    "status": "new",
+    "updatedAt": {
+      "$date": "2026-09-01T03:46:47.588000"
+    },
+    "userId": 55
+  },
+  {
+    "_id": {
+      "$oid": "6a964d0c04a55eb072d80332"
+    },
+    "inquiryId": 36,
+    "budget": 3200.0,
+    "clientName": "Acme Corp for User A",
+    "companyName": "Acme User A Corp",
+    "createdAt": {
+      "$date": "2026-09-01T03:57:00.160000"
+    },
+    "deadline": null,
+    "description": "Confidential client data for User A",
+    "email": "acme@example.com",
+    "freelancerId": 63,
+    "phone": "",
+    "projectTitle": "User A Custom Analytics",
+    "status": "new",
+    "updatedAt": {
+      "$date": "2026-09-01T03:57:00.163000"
+    },
+    "userId": 72
+  },
+  {
+    "_id": {
+      "$oid": "6a964d2804a55eb072d80337"
+    },
+    "inquiryId": 37,
+    "budget": 1500.0,
+    "clientName": "Hyperion Corp",
+    "companyName": "Hyperion Motion",
+    "createdAt": {
+      "$date": "2026-09-01T03:57:28.916000"
+    },
+    "deadline": null,
+    "description": "4K Blender product animation",
+    "email": "contact@hyperion.io",
+    "freelancerId": 65,
+    "phone": "",
+    "projectTitle": "3D Brand Cinematic",
+    "status": "new",
+    "updatedAt": {
+      "$date": "2026-09-01T03:57:28.921000"
+    },
+    "userId": 74
+  }
+]

@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile — WorkBridge{% endblock %}
+{% block meta_description %}Manage your WorkBridge freelancer profile, skills, and portfolio.{% endblock %}
+{% block body_class %}page-profile{% endblock %}
+
+{% block content %}
+<section class="profile-section" aria-label="My Freelancer Profile">
+  <div class="container profile-container">
+
+    <!-- Profile Completion Alert -->
+    <div class="profile-completion-card">
+      <div class="pcc-info">
+        <div class="pcc-header">
+          <span class="pcc-label">Profile Strength</span>
+          <span class="pcc-percent">{{ completion }}%</span>
+        </div>
+        <div class="pcc-bar-wrap">
+          <div class="pcc-bar" style="width: {{ completion }}%;"></div>
+        </div>
+        {% if completion < 100 %}
+          <p class="pcc-tip">Complete your profile to increase your discoverability among clients.</p>
+        {% else %}
+          <p class="pcc-tip pcc-tip--complete">✓ Your profile is 100% complete and ready for client discovery.</p>
+        {% endif %}
+      </div>
+      <div class="pcc-action">
+        <a href="{{ url_for('freelancer.edit_profile') }}" class="btn btn-primary">
+          ✏️ Edit Profile
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Profile Card -->
+    <div class="profile-card">
+      
+      <!-- Profile Header -->
+      <div class="profile-header">
+        {% if freelancer.profile_image %}
+          <img
+            src="{{ url_for('static', filename='uploads/avatars/' + freelancer.profile_image) }}"
+            alt="{{ freelancer.full_name }}"
+            class="profile-avatar-img"
+          />
+        {% else %}
+          <div class="profile-avatar">
+            {{ freelancer.full_name[:1].upper() }}
+          </div>
+        {% endif %}
+
+        <div class="profile-headline">
+          <div class="profile-title-row">
+            <h1 class="profile-name">{{ freelancer.full_name }}</h1>
+            <span class="verified-badge">✓ Verified Freelancer</span>
+          </div>
+
+          <p class="profile-pro-title">
+            {{ freelancer.professional_title if freelancer.professional_title else 'Professional Title Not Set' }}
+          </p>
+
+          <div class="profile-meta-tags">
+            <span class="meta-tag">@{{ freelancer.username }}</span>
+            <span class="meta-tag">📍 {{ freelancer.location if freelancer.location else 'Location not specified' }}</span>
+            {% if freelancer.hourly_rate %}
+              <span class="meta-tag meta-tag--rate">💵 ${{ freelancer.hourly_rate }}/hr</span>
+            {% endif %}
+            {% if freelancer.created_at %}
+              <span class="meta-tag">🗓 Member since {{ freelancer.created_at.strftime('%b %Y') if freelancer.created_at.strftime else freelancer.created_at }}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="profile-actions-header">
+          <a href="{{ url_for('freelancer.edit_profile') }}" class="btn btn-primary" id="edit-profile-btn">
+            ✏️ Edit Profile
+          </a>
+          <a href="{{ url_for('freelancer.public_profile', user_id=freelancer.id) }}" class="btn btn-outline" target="_blank" title="View public profile as seen by clients">
+            👁 Public View
+          </a>
+        </div>
+      </div>
+
+      <hr class="profile-divider" />
+
+      <!-- Bio / About Section -->
+      <div class="profile-block">
+        <div class="profile-block-header">
+          <h2 class="profile-block-title">About Me</h2>
+          <a href="{{ url_for('freelancer.edit_profile') }}" class="btn-text-edit">Edit</a>
+        </div>
+        {% if freelancer.bio %}
+          <p class="profile-bio-text">{{ freelancer.bio }}</p>
+        {% else %}
+          <div class="empty-block-state">
+            <p>You haven't written a bio yet. Introduce yourself to clients with your background and specialties.</p>
+            <a href="{{ url_for('freelancer.edit_profile') }}" class="btn btn-outline btn-sm">+ Add Bio</a>
+          </div>
+        {% endif %}
+      </div>
+
+      <hr class="profile-divider" />
+
+      <!-- Skills Management Section -->
+      <div class="profile-block" id="skills-section">
+        <div class="profile-block-header">
+          <h2 class="profile-block-title">Skills &amp; Expertise</h2>
+          <span class="profile-block-subtitle">Clients can find you by searching these skills.</span>
+        </div>
+
+        <!-- Skills Pills with inline delete -->
+        {% if freelancer.skills and freelancer.skills|length > 0 %}
+          <div class="skills-manage-list">
+            {% for skill in freelancer.skills %}
+              <div class="skill-manage-pill">
+                <span>{{ skill }}</span>
+                <form method="POST" action="{{ url_for('freelancer.remove_skill') }}" class="inline-form" onsubmit="return confirm('Remove skill &quot;{{ skill }}&quot;?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <input type="hidden" name="skill" value="{{ skill }}" />
+                  <button type="submit" class="skill-remove-btn" title="Remove {{ skill }}">×</button>
+                </form>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty-block-state">
+            <p>No skills added yet. Add relevant skills to appear in client searches.</p>
+          </div>
+        {% endif %}
+
+        <!-- Inline Add Skill Form -->
+        <form method="POST" action="{{ url_for('freelancer.add_skill') }}" class="add-skill-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <input
+            type="text"
+            name="skill"
+            id="skill-input"
+            class="form-input form-input-sm"
+            placeholder="Enter a skill (e.g. Python, Blender, 3D Animation)..."
+            maxlength="50"
+            required
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary btn-sm" id="add-skill-btn">
+            + Add Skill
+          </button>
+        </form>
+      </div>
+
+      <hr class="profile-divider" />
+
+      <!-- Experience & Services Section -->
+      <div class="profile-block">
+        <div class="profile-block-header">
+          <h2 class="profile-block-title">Experience &amp; Services</h2>
+          <a href="{{ url_for('freelancer.edit_profile') }}" class="btn-text-edit">Edit</a>
+        </div>
+
+        <div class="profile-exp-grid">
+          <div class="exp-card">
+            <h3 class="exp-card-title">💼 Professional Experience</h3>
+            {% if freelancer.experience %}
+              <p class="exp-card-body">{{ freelancer.experience }}</p>
+            {% else %}
+              <p class="empty-text">No experience details added yet.</p>
+            {% endif %}
+          </div>
+
+          <div class="exp-card">
+            <h3 class="exp-card-title">🛠 Services Offered</h3>
+            {% if freelancer.services %}
+              <p class="exp-card-body">{{ freelancer.services }}</p>
+            {% else %}
+              <p class="empty-text">No specific services listed yet.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Links & Portfolio -->
+      {% if freelancer.portfolio_website or freelancer.github_url or freelancer.linkedin_url %}
+        <hr class="profile-divider" />
+        <div class="profile-block">
+          <h2 class="profile-block-title">Links &amp; Portfolio</h2>
+          <div class="profile-links-list">
+            {% if freelancer.portfolio_website %}
+              <a href="{{ freelancer.portfolio_website }}" target="_blank" rel="noopener noreferrer" class="ext-link">
+                🌐 Portfolio Website
+              </a>
+            {% endif %}
+            {% if freelancer.github_url %}
+              <a href="{{ freelancer.github_url }}" target="_blank" rel="noopener noreferrer" class="ext-link">
+                🐙 GitHub Profile
+              </a>
+            {% endif %}
+            {% if freelancer.linkedin_url %}
+              <a href="{{ freelancer.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="ext-link">
+                💼 LinkedIn Profile
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+</section>
+{% endblock %}

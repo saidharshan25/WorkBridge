@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}500 — Server Error · WorkBridge{% endblock %}
+{% block body_class %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-section" aria-label="500 Error">
+  <div class="container">
+    <div class="error-content">
+      <div class="error-code" aria-hidden="true">500</div>
+      <h1 class="error-title">Something Went Wrong</h1>
+      <p class="error-desc">
+        An unexpected error occurred on our server. Our team has been notified.
+        Please try again in a moment.
+      </p>
+      <div class="error-actions">
+        <a href="{{ url_for('main.home') }}" class="btn btn-primary" id="error-500-home-btn">Go to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

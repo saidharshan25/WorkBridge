@@ -1,0 +1,1445 @@
+{% extends "base.html" %}
+
+{% block title %}WorkBridge — The Independent Work Marketplace{% endblock %}
+{% block meta_description %}Where Great Talent Meets Meaningful Work. Direct client contracts, milestone escrow protection, and transparent collaboration.{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+
+<!-- ========================================================================
+     1. HERO SECTION (Recomposed Collage & Upgraded Segmented Switcher)
+     ======================================================================== -->
+<section class="hero-section" id="hero" aria-label="Introduction">
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- Left Column: Cohesive Editorial Typography & Search -->
+      <div class="hero-content">
+        <!-- Plain text eyebrow (no background, no dot) -->
+        <div class="hero-plain-eyebrow">The Independent Work Marketplace</div>
+
+        <h1 class="hero-title">
+          Where Great Talent Meets <span id="hero-headline-line2">Meaningful Work.</span>
+        </h1>
+
+        <p class="hero-subcopy" id="hero-dynamic-subcopy">
+          Direct contracts, transparent milestones, and zero platform interference. Pitch directly to verified clients.
+        </p>
+
+        <!-- Tightened Action Group: Segmented Control & Search Component -->
+        <div class="hero-action-group">
+          <!-- Segmented Toggle with Sliding Indicator & Arrow-key Nav -->
+          <div
+            class="segmented"
+            role="tablist"
+            data-toggle-group="hero-mode"
+            aria-label="Marketplace Role Switcher"
+          >
+            <span class="segmented__indicator" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="segmented__btn is-active"
+              role="tab"
+              aria-selected="true"
+              id="hero-tab-work"
+              data-toggle-target="work"
+            >
+              Find Work
+            </button>
+            <button
+              type="button"
+              class="segmented__btn"
+              role="tab"
+              aria-selected="false"
+              id="hero-tab-hire"
+              data-toggle-target="hire"
+            >
+              Hire Talent
+            </button>
+          </div>
+
+          <!-- Integrated Search Box with Category Select -->
+          <form
+            method="GET"
+            action="{{ url_for('jobs.list_jobs') }}"
+            class="hero-search-box"
+            id="hero-search-form"
+            data-action-work="{{ url_for('jobs.list_jobs') }}"
+            data-action-hire="{{ url_for('main.explore') }}"
+            role="search"
+            aria-label="Search jobs or talent"
+          >
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input
+                type="text"
+                name="q"
+                id="hero-search-input"
+                class="hero-search-input"
+                placeholder="Search by skill or project"
+                autocomplete="off"
+              />
+            </div>
+
+            <label for="hero-category-select" class="sr-only">Filter by category</label>
+            <select id="hero-category-select" name="category" class="search-category-select">
+              <option value="">All Disciplines</option>
+              <option value="Web Development">Web Development</option>
+              <option value="UI/UX Design">UI/UX Design</option>
+              <option value="Mobile App Development">Mobile Engineering</option>
+              <option value="AI & ML">AI &amp; Machine Learning</option>
+              <option value="Data Science">Data Engineering</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary hero-search-submit" id="hero-search-submit">
+              <span class="btn-text">Find Work</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Popular Search Chips (Dynamic on Hero Mode switch) -->
+          <div class="hero-quick-tags">
+            <span style="font-weight: 500;">Popular:</span>
+            <div id="hero-quick-chips" style="display: inline-flex; flex-wrap: wrap; gap: 6px;">
+              <a href="{{ url_for('jobs.list_jobs', q='Design Systems') }}">Design Systems</a>
+              <a href="{{ url_for('jobs.list_jobs', q='Python') }}">Python</a>
+              <a href="{{ url_for('jobs.list_jobs', q='Full-Stack') }}">Full-Stack</a>
+              <a href="{{ url_for('jobs.list_jobs', q='Swift') }}">Swift</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Recomposed Collage (Zero clipping, full readability!) -->
+      <div class="hero-collage-wrapper" aria-hidden="true">
+
+        <!-- Composition A: Find Work Mode (Featured Project + Specialist Card + Escrow Toast) -->
+        <div class="hero-collage-panel is-active" id="hero-collage-work">
+          <!-- Card 1: Featured Project Card -->
+          <div class="collage-card collage-project-card">
+            <div class="collage-project-badge">Featured Milestone</div>
+            <div class="collage-project-title">Fintech Core Design System &amp; Web Components</div>
+            <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+              <span class="chip chip--warm">Fixed Price</span>
+              <span class="chip">Figma</span>
+              <span class="chip">React</span>
+            </div>
+            <div class="collage-project-footer">
+              <span>Posted by <strong>Kinetik Labs</strong> · 4h ago</span>
+              <span style="font-weight: 700; color: var(--text-primary);" data-price-usd="4200">$4,200</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Senior Specialist Card (Offset below project card, no overlap) -->
+          <div class="collage-card collage-talent-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="avatar-initials avatar-initials--terracotta">ML</div>
+                <div>
+                  <div style="font-weight: 700; font-size: 13px; color: var(--text-primary);">Maya Lin</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">Staff Product Designer</div>
+                </div>
+              </div>
+              <span class="chip chip--accent" style="padding: 2px 8px; font-size: 11px;">Available</span>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; border-top: 1px solid var(--border-subtle); padding-top: 8px; margin-top: 6px;">
+              <div class="rating-group">
+                <span class="rating-stars">
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </span>
+                <span class="rating-score">4.9</span>
+                <span class="rating-count">(34 verified)</span>
+              </div>
+              <div style="font-weight: 700; color: var(--text-primary);"><span data-price-usd="95">$95</span> / hr</div>
+            </div>
+          </div>
+
+          <!-- Card 3: Milestone Toast Pill (Cleanly stacked below, zero text hidden) -->
+          <div class="collage-toast-card">
+            <div class="toast-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div class="toast-text">
+              <strong>Escrow Funded:</strong> <span data-price-usd="2100">$2,100</span> deposited securely for Milestone 01
+            </div>
+          </div>
+        </div>
+
+        <!-- Composition B: Hire Talent Mode (2 Talent Cards + Proposal Toast) -->
+        <div class="hero-collage-panel" id="hero-collage-hire">
+          <!-- Card 1: Senior Distributed Systems Specialist -->
+          <div class="collage-card collage-project-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="avatar-initials">TR</div>
+                <div>
+                  <div style="font-weight: 700; font-size: 13px; color: var(--text-primary);">Tariq Rostam</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">Staff Distributed Systems Engineer</div>
+                </div>
+              </div>
+              <span class="chip chip--accent" style="padding: 2px 8px; font-size: 11px;">Available</span>
+            </div>
+            <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+              <span class="chip">Python</span>
+              <span class="chip">Go</span>
+              <span class="chip">Kafka</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; border-top: 1px solid var(--border-subtle); padding-top: 8px;">
+              <span style="color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="color: var(--secondary);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                5.0 (28 reviews)
+              </span>
+              <span style="font-weight: 700; color: var(--text-primary);"><span data-price-usd="120">$120</span> / hr</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Visual & Product Designer -->
+          <div class="collage-card collage-talent-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="avatar-initials avatar-initials--slate">SL</div>
+                <div>
+                  <div style="font-weight: 700; font-size: 13px; color: var(--text-primary);">Sara Lindqvist</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">Product &amp; Visual Design Lead</div>
+                </div>
+              </div>
+              <span class="chip chip--warm" style="padding: 2px 8px; font-size: 11px;">Booked until Mon</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; border-top: 1px solid var(--border-subtle); padding-top: 8px;">
+              <span style="color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="color: var(--secondary);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                4.9 (41 reviews)
+              </span>
+              <span style="font-weight: 700; color: var(--text-primary);"><span data-price-usd="95">$95</span> / hr</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Proposal Received Toast -->
+          <div class="collage-toast-card">
+            <div class="toast-icon-wrap" style="background-color: var(--accent-subtle); color: var(--accent);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <div class="toast-text">
+              <strong>Proposal Received:</strong> Senior Engineer pitched on Cloud API Router
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     SLIM TRUST STRIP
+     ======================================================================== -->
+<section class="trust-strip" aria-label="Platform Guarantees">
+  <div class="container">
+    <div class="trust-row">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span><strong>100% Escrow Protection</strong> on every milestone deliverable</span>
+      </div>
+
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span><strong>$0 Upfront Posting Fee</strong> for hiring clients</span>
+      </div>
+
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span><strong>Direct Client Messaging</strong> without intermediaries</span>
+      </div>
+
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect width="18" height="18" x="3" y="3" rx="2"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span><strong>Verified Work History</strong> with genuine reviews only</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     2. BENTO CATEGORIES SECTION
+     ======================================================================== -->
+<section class="section-categories reveal-on-scroll" id="categories" aria-labelledby="cat-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Disciplines</div>
+        <h2 class="section-title" id="cat-heading">Explore By Craft</h2>
+      </div>
+      <p class="section-desc">
+        Senior practitioners across modern product engineering, design systems, and artificial intelligence.
+      </p>
+    </div>
+
+    <div class="bento-grid">
+      <!-- Bento 1 (Wide): Web & Platform Engineering -->
+      <a href="{{ url_for('jobs.list_jobs', category='Web Development') }}" class="bento-card bento-card--wide bento-card--featured">
+        <div class="bento-card-top">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <span class="bento-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <div class="bento-card-bottom">
+          <div class="bento-title">Full-Stack &amp; Web Platform Engineering</div>
+          <div class="bento-count">Python, Flask, TypeScript, Node.js, Next.js, Distributed Systems</div>
+        </div>
+      </a>
+
+      <!-- Bento 2: UI/UX & Design Systems -->
+      <a href="{{ url_for('jobs.list_jobs', category='UI/UX Design') }}" class="bento-card">
+        <div class="bento-card-top">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+          </div>
+          <span class="bento-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <div class="bento-card-bottom">
+          <div class="bento-title">UI/UX &amp; Design Systems</div>
+          <div class="bento-count">Figma Tokens, Design Architecture, Micro-interactions</div>
+        </div>
+      </a>
+
+      <!-- Bento 3: Mobile Engineering -->
+      <a href="{{ url_for('jobs.list_jobs', category='Mobile App Development') }}" class="bento-card">
+        <div class="bento-card-top">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+              <path d="M12 18h.01"/>
+            </svg>
+          </div>
+          <span class="bento-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <div class="bento-card-bottom">
+          <div class="bento-title">Mobile Engineering</div>
+          <div class="bento-count">Swift, Kotlin, React Native, Flutter, HealthKit</div>
+        </div>
+      </a>
+
+      <!-- Bento 4: AI & Machine Learning -->
+      <a href="{{ url_for('jobs.list_jobs', category='AI & ML') }}" class="bento-card">
+        <div class="bento-card-top">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a8 8 0 0 0-8 8c0 3.36 2.07 6.23 5 7.42V20a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2.58c2.93-1.19 5-4.06 5-7.42a8 8 0 0 0-8-8Z"/>
+            </svg>
+          </div>
+          <span class="bento-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <div class="bento-card-bottom">
+          <div class="bento-title">AI &amp; Machine Learning</div>
+          <div class="bento-count">LLM Pipelines, RAG, PyTorch, Embeddings, Agents</div>
+        </div>
+      </a>
+
+      <!-- Bento 5: Data Science & Analytics -->
+      <a href="{{ url_for('jobs.list_jobs', category='Data Science') }}" class="bento-card">
+        <div class="bento-card-top">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"/>
+              <path d="m19 9-5 5-4-4-3 3"/>
+            </svg>
+          </div>
+          <span class="bento-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <div class="bento-card-bottom">
+          <div class="bento-title">Data Architecture &amp; Pipelines</div>
+          <div class="bento-count">MongoDB, ETL Pipelines, DuckDB, Analytics Modeling</div>
+        </div>
+      </a>
+
+      <!-- Bento 6 (Wide): Technical Writing & Product Strategy -->
+      <a href="{{ url_for('jobs.list_jobs', category='Content Writing') }}" class="bento-card bento-card--wide">
+        <div class="bento-card-top">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+              <path d="M6 6h10M6 10h10M6 14h6"/>
+            </svg>
+          </div>
+          <span class="bento-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <div class="bento-card-bottom">
+          <div class="bento-title">Technical Writing &amp; Product Narrative</div>
+          <div class="bento-count">API Documentation, Developer Guides, Whitepapers, Architecture RFCs</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     3. FEATURED JOBS SECTION (Interactive Category & Skill Multi-Select Chips)
+     ======================================================================== -->
+<section class="section-jobs reveal-on-scroll" id="featured-jobs" aria-labelledby="jobs-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Opportunities</div>
+        <h2 class="section-title" id="jobs-heading">Featured Projects</h2>
+      </div>
+
+      <div class="jobs-controls">
+        <!-- Grid / List View Toggle Group -->
+        <div class="view-toggle-group" role="group" aria-label="Job list density view">
+          <button
+            type="button"
+            class="view-btn is-active"
+            data-view="grid"
+            aria-pressed="true"
+            aria-label="Grid layout view"
+            title="Grid view"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect width="7" height="7" x="3" y="3" rx="1"/>
+              <rect width="7" height="7" x="14" y="3" rx="1"/>
+              <rect width="7" height="7" x="14" y="14" rx="1"/>
+              <rect width="7" height="7" x="3" y="14" rx="1"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="view-btn"
+            data-view="list"
+            aria-pressed="false"
+            aria-label="List layout view"
+            title="List view"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <line x1="8" x2="21" y1="6" y2="6"/>
+              <line x1="8" x2="21" y1="12" y2="12"/>
+              <line x1="8" x2="21" y1="18" y2="18"/>
+              <line x1="3" x2="3.01" y1="6" y2="6"/>
+              <line x1="3" x2="3.01" y1="12" y2="12"/>
+              <line x1="3" x2="3.01" y1="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <a href="{{ url_for('jobs.list_jobs') }}" class="btn btn-outline btn-sm">
+          <span>View All Jobs</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Filter Chips Bar: Categories & Multi-Select Skills -->
+    <div class="jobs-filter-bar">
+      <!-- Category Chips (Single Select) -->
+      <div class="jobs-filter-chips" role="group" aria-label="Filter projects by discipline">
+        <button type="button" class="chip-toggle is-active" data-chip-group="jobs-cat" data-category="all" aria-pressed="true">All Projects</button>
+        <button type="button" class="chip-toggle" data-chip-group="jobs-cat" data-category="Design" aria-pressed="false">Design</button>
+        <button type="button" class="chip-toggle" data-chip-group="jobs-cat" data-category="Development" aria-pressed="false">Development</button>
+        <button type="button" class="chip-toggle" data-chip-group="jobs-cat" data-category="Writing" aria-pressed="false">Writing</button>
+        <button type="button" class="chip-toggle" data-chip-group="jobs-cat" data-category="Marketing" aria-pressed="false">Marketing</button>
+      </div>
+
+      <!-- Skill Chips (Multi-Select) with Active Count & Clear -->
+      <div class="jobs-skill-chips" role="group" aria-label="Filter projects by specific skill">
+        <span class="jobs-skill-label">Filter skills:</span>
+        <button type="button" class="chip-toggle" data-chip-group="jobs-skills" data-chip-multi="true" data-skill="Python" aria-pressed="false">Python</button>
+        <button type="button" class="chip-toggle" data-chip-group="jobs-skills" data-chip-multi="true" data-skill="Figma" aria-pressed="false">Figma</button>
+        <button type="button" class="chip-toggle" data-chip-group="jobs-skills" data-chip-multi="true" data-skill="React" aria-pressed="false">React</button>
+        <button type="button" class="chip-toggle" data-chip-group="jobs-skills" data-chip-multi="true" data-skill="Swift" aria-pressed="false">Swift</button>
+        <button type="button" class="chip-toggle" data-chip-group="jobs-skills" data-chip-multi="true" data-skill="AsyncIO" aria-pressed="false">AsyncIO</button>
+
+        <span id="jobs-active-filter-count" class="chip chip--accent" style="display: none; padding: 2px 7px;">0</span>
+        <button type="button" id="jobs-clear-filters-btn" class="btn btn-ghost btn-sm" style="display: none; padding: 3px 8px; font-size: 11px;">✕ Clear</button>
+      </div>
+    </div>
+
+    <!-- Jobs Grid Container -->
+    <div class="jobs-container">
+      <div class="jobs-grid" role="list" aria-label="Featured projects list">
+
+        {% if featured_jobs and featured_jobs|length > 0 %}
+          {% for job in featured_jobs %}
+            <article
+              class="job-card"
+              role="listitem"
+              data-job-category="{{ job.category or 'Development' }}"
+              data-job-skills="{{ job.required_skills|join(',') if job.required_skills else '' }}"
+            >
+              <div>
+                <div class="job-card-header">
+                  <span class="job-category-tag">{{ job.category or 'Engineering' }}</span>
+                  <button
+                    type="button"
+                    class="btn-save"
+                    data-job-id="{{ job._id }}"
+                    data-job-title="{{ job.title }}"
+                    aria-label="Save this job"
+                    title="Save job"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <h3 class="job-title">
+                  <a href="{{ url_for('jobs.view_job', job_id=job._id) }}">{{ job.title }}</a>
+                </h3>
+
+                <div class="job-meta-row" style="margin-top: 6px;">
+                  <span class="job-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>{{ job.client_name or 'Verified Client' }}</span>
+                  </span>
+                  <span class="job-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>{{ job.created_at.strftime('%b %d') if job.created_at and job.created_at.strftime else 'Recently' }}</span>
+                  </span>
+                  <span class="job-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>{{ job.proposals_count or 0 }} proposals</span>
+                  </span>
+                </div>
+
+                <p style="font-size: 13px; color: var(--text-secondary); margin-top: 10px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                  {{ job.description }}
+                </p>
+
+                {% if job.required_skills %}
+                  <div class="job-skills-row">
+                    {% for skill in job.required_skills[:4] %}
+                      <span class="chip">{{ skill }}</span>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="job-card-footer">
+                <div>
+                  <div class="job-budget">
+                    <span data-price-usd="{{ job.budget or 3000 }}">
+                      {% if job.budget %}${{ "%.2f"|format(job.budget) }}{% else %}Negotiable{% endif %}
+                    </span>
+                  </div>
+                  <div class="job-budget-type">
+                    {{ 'Hourly rate' if job.budget_type == 'hourly' else 'Fixed milestone' }}
+                  </div>
+                </div>
+
+                <div class="job-actions">
+                  <a href="{{ url_for('jobs.view_job', job_id=job._id) }}" class="btn btn-outline btn-sm">
+                    View Details
+                  </a>
+                  <a href="{{ url_for('jobs.apply_job', job_id=job._id) }}" class="btn btn-primary btn-sm">
+                    Apply
+                  </a>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+
+        {% else %}
+          <!-- Plausible Editorial Sample Data (Tagged for live currency & filtering) -->
+          <article class="job-card" role="listitem" data-job-category="Development" data-job-skills="python,asyncio,redis,websockets">
+            <div>
+              <div class="job-card-header">
+                <span class="job-category-tag">Development</span>
+                <button type="button" class="btn-save" data-job-id="sample-1" data-job-title="Distributed WebSocket Pipeline" aria-label="Save this job">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                </button>
+              </div>
+              <h3 class="job-title">
+                <a href="{{ url_for('jobs.list_jobs') }}">Distributed WebSocket Pipeline &amp; Redis Pub/Sub</a>
+              </h3>
+              <div class="job-meta-row">
+                <span class="job-meta-item"><span>Vectis Financial</span></span>
+                <span class="job-meta-item"><span>2h ago</span></span>
+                <span class="job-meta-item"><span>4 proposals</span></span>
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-top: 10px; line-height: 1.5;">
+                Architecting an async WebSocket message router handling real-time order books. Requires deep Python AsyncIO and Redis cluster experience.
+              </p>
+              <div class="job-skills-row">
+                <span class="chip">Python</span>
+                <span class="chip">AsyncIO</span>
+                <span class="chip">Redis</span>
+              </div>
+            </div>
+            <div class="job-card-footer">
+              <div>
+                <div class="job-budget"><span data-price-usd="5500">$5,500.00</span></div>
+                <div class="job-budget-type">Fixed milestone contract</div>
+              </div>
+              <div class="job-actions">
+                <a href="{{ url_for('jobs.list_jobs') }}" class="btn btn-primary btn-sm">View &amp; Pitch</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="job-card" role="listitem" data-job-category="Design" data-job-skills="figma,design tokens,react">
+            <div>
+              <div class="job-card-header">
+                <span class="job-category-tag">Design</span>
+                <button type="button" class="btn-save" data-job-id="sample-2" data-job-title="Comprehensive Design System" aria-label="Save this job">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                </button>
+              </div>
+              <h3 class="job-title">
+                <a href="{{ url_for('jobs.list_jobs') }}">Comprehensive Design System for Cross-Platform App</a>
+              </h3>
+              <div class="job-meta-row">
+                <span class="job-meta-item"><span>Orbit Studio</span></span>
+                <span class="job-meta-item"><span>5h ago</span></span>
+                <span class="job-meta-item"><span>6 proposals</span></span>
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-top: 10px; line-height: 1.5;">
+                Unifying desktop and mobile application components in Figma. Deliverables include component library, token specs, and interaction guidelines.
+              </p>
+              <div class="job-skills-row">
+                <span class="chip">Figma</span>
+                <span class="chip">Design Tokens</span>
+                <span class="chip">React</span>
+              </div>
+            </div>
+            <div class="job-card-footer">
+              <div>
+                <div class="job-budget"><span data-price-usd="85">$85.00</span> <span style="font-size: 12px; font-weight: normal;">/ hr</span></div>
+                <div class="job-budget-type">Hourly agreement (est. 40 hrs)</div>
+              </div>
+              <div class="job-actions">
+                <a href="{{ url_for('jobs.list_jobs') }}" class="btn btn-primary btn-sm">View &amp; Pitch</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="job-card" role="listitem" data-job-category="Development" data-job-skills="swift,ios,coredata">
+            <div>
+              <div class="job-card-header">
+                <span class="job-category-tag">Development</span>
+                <button type="button" class="btn-save" data-job-id="sample-3" data-job-title="Native Swift Refactor" aria-label="Save this job">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                </button>
+              </div>
+              <h3 class="job-title">
+                <a href="{{ url_for('jobs.list_jobs') }}">Native Swift &amp; CoreData Refactor for Offline-First App</a>
+              </h3>
+              <div class="job-meta-row">
+                <span class="job-meta-item"><span>Crest Health</span></span>
+                <span class="job-meta-item"><span>1d ago</span></span>
+                <span class="job-meta-item"><span>3 proposals</span></span>
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-top: 10px; line-height: 1.5;">
+                Refactoring our iOS clinical companion app for robust offline syncing using Swift concurrency and custom background task coordination.
+              </p>
+              <div class="job-skills-row">
+                <span class="chip">Swift</span>
+                <span class="chip">iOS</span>
+                <span class="chip">CoreData</span>
+              </div>
+            </div>
+            <div class="job-card-footer">
+              <div>
+                <div class="job-budget"><span data-price-usd="3800">$3,800.00</span></div>
+                <div class="job-budget-type">Fixed milestone contract</div>
+              </div>
+              <div class="job-actions">
+                <a href="{{ url_for('jobs.list_jobs') }}" class="btn btn-primary btn-sm">View &amp; Pitch</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="job-card" role="listitem" data-job-category="Development" data-job-skills="python,langchain,rag,embeddings">
+            <div>
+              <div class="job-card-header">
+                <span class="job-category-tag">Development</span>
+                <button type="button" class="btn-save" data-job-id="sample-4" data-job-title="Local RAG Knowledge Pipeline" aria-label="Save this job">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                </button>
+              </div>
+              <h3 class="job-title">
+                <a href="{{ url_for('jobs.list_jobs') }}">Local RAG Knowledge Retrieval Pipeline with Vector Indexing</a>
+              </h3>
+              <div class="job-meta-row">
+                <span class="job-meta-item"><span>Aethel Research</span></span>
+                <span class="job-meta-item"><span>1d ago</span></span>
+                <span class="job-meta-item"><span>5 proposals</span></span>
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-top: 10px; line-height: 1.5;">
+                Developing an on-premise document search assistant. Chunking, semantic retrieval, and reranking benchmarks on technical PDFs.
+              </p>
+              <div class="job-skills-row">
+                <span class="chip">Python</span>
+                <span class="chip">Embeddings</span>
+                <span class="chip">RAG</span>
+              </div>
+            </div>
+            <div class="job-card-footer">
+              <div>
+                <div class="job-budget"><span data-price-usd="6200">$6,200.00</span></div>
+                <div class="job-budget-type">Fixed milestone contract</div>
+              </div>
+              <div class="job-actions">
+                <a href="{{ url_for('jobs.list_jobs') }}" class="btn btn-primary btn-sm">View &amp; Pitch</a>
+              </div>
+            </div>
+          </article>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     4. TOP TALENT SHOWCASE (Pricing Rate Switch & Availability Switch)
+     ======================================================================== -->
+<section class="section-talent reveal-on-scroll" id="talent" aria-labelledby="talent-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Verified Specialists</div>
+        <h2 class="section-title" id="talent-heading">Top Independent Talent</h2>
+      </div>
+
+      <!-- Controls: Hourly/Day toggle, Availability switch, Carousel controls -->
+      <div class="talent-header-controls">
+        <!-- Hourly / Day Rate Segmented Switch -->
+        <div class="segmented" role="tablist" data-toggle-group="talent-pricing" aria-label="Rate Display Mode">
+          <span class="segmented__indicator" aria-hidden="true"></span>
+          <button type="button" class="segmented__btn is-active" role="tab" aria-selected="true" data-toggle-target="hourly">Hourly</button>
+          <button type="button" class="segmented__btn" role="tab" aria-selected="false" data-toggle-target="day">Day Rate</button>
+        </div>
+
+        <!-- Real Switch Component: Available Now Only -->
+        <label class="switch" title="Filter currently available specialists">
+          <input type="checkbox" class="switch__input" data-toggle-switch="talent-availability" />
+          <span class="switch__track" aria-hidden="true">
+            <span class="switch__thumb"></span>
+          </span>
+          <span class="switch__label">Available now</span>
+        </label>
+
+        <!-- Carousel arrows -->
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn carousel-btn--prev" aria-label="Previous talent" title="Previous">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="carousel-btn carousel-btn--next" aria-label="Next talent" title="Next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll-Snap Track -->
+    <div class="talent-track" role="region" aria-label="Talent carousel">
+
+      {% if featured_freelancers and featured_freelancers|length > 0 %}
+        {% for f in featured_freelancers %}
+          <div
+            class="talent-card"
+            role="group"
+            aria-label="{{ f.full_name }}"
+            data-available="true"
+          >
+            <div>
+              <div class="talent-card-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  {% if f.profile_image %}
+                    <img
+                      src="{{ url_for('static', filename='uploads/avatars/' + f.profile_image) }}"
+                      alt="{{ f.full_name }}"
+                      class="avatar-initials"
+                      style="object-fit: cover;"
+                    />
+                  {% else %}
+                    <div class="avatar-initials {% if loop.index % 2 == 0 %}avatar-initials--terracotta{% endif %}">
+                      {{ f.full_name[:2].upper() if f.full_name else 'WB' }}
+                    </div>
+                  {% endif %}
+                  <div class="talent-info">
+                    <div class="talent-name">{{ f.full_name }}</div>
+                    <div class="talent-title">{{ f.professional_title or 'Specialist' }}</div>
+                  </div>
+                </div>
+
+                <!-- Follow Button (Heart SVG) -->
+                <button
+                  type="button"
+                  class="btn-follow"
+                  data-talent-id="{{ f.id }}"
+                  data-talent-name="{{ f.full_name }}"
+                  aria-label="Follow {{ f.full_name }}"
+                  title="Follow specialist"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="talent-meta-strip">
+                <div class="rating-group">
+                  <span class="rating-stars">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </span>
+                  <span class="rating-score">
+                    {% if f.average_rating and f.average_rating > 0 %}{{ "%.1f"|format(f.average_rating) }}{% else %}5.0{% endif %}
+                  </span>
+                  <span class="rating-count">({{ f.review_count or 1 }})</span>
+                </div>
+                <div class="talent-rate-display" data-hourly-usd="{{ f.hourly_rate or 80 }}" data-price-usd="{{ f.hourly_rate or 80 }}">
+                  <span>${{ f.hourly_rate or 80 }}</span><span class="talent-rate-unit"> / hr</span>
+                </div>
+              </div>
+
+              {% if f.skills %}
+                <div class="talent-skills" style="margin-top: 10px;">
+                  {% for s in f.skills[:4] %}
+                    <span class="chip">{{ s }}</span>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+
+            <div style="margin-top: 14px;">
+              <a href="{{ url_for('freelancer.public_profile', user_id=f.id) }}" class="btn btn-outline btn-full btn-sm">
+                View Profile &amp; Portfolio
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+
+      {% else %}
+        <!-- Plausible Editorial Sample Data -->
+        <div class="talent-card" data-available="true">
+          <div>
+            <div class="talent-card-header">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="avatar-initials" style="background-color: #2D5F4D;">TR</div>
+                <div class="talent-info">
+                  <div class="talent-name">Tariq Rostam</div>
+                  <div class="talent-title">Staff Distributed Systems Engineer</div>
+                </div>
+              </div>
+              <button type="button" class="btn-follow" data-talent-id="sample-t1" data-talent-name="Tariq Rostam" aria-label="Follow Tariq">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </button>
+            </div>
+            <div class="talent-meta-strip">
+              <div class="rating-group">
+                <span class="rating-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                <span class="rating-score">5.0</span>
+                <span class="rating-count">(28)</span>
+              </div>
+              <div class="talent-rate-display" data-hourly-usd="120" data-price-usd="120">
+                <span>$120</span><span class="talent-rate-unit"> / hr</span>
+              </div>
+            </div>
+            <div class="talent-skills" style="margin-top: 10px;">
+              <span class="chip">Python</span>
+              <span class="chip">Go</span>
+              <span class="chip">Kafka</span>
+            </div>
+          </div>
+          <div style="margin-top: 14px;">
+            <a href="{{ url_for('main.explore') }}" class="btn btn-outline btn-full btn-sm">View Profile</a>
+          </div>
+        </div>
+
+        <div class="talent-card" data-available="false">
+          <div>
+            <div class="talent-card-header">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="avatar-initials avatar-initials--terracotta">SL</div>
+                <div class="talent-info">
+                  <div class="talent-name">Sara Lindqvist</div>
+                  <div class="talent-title">Product &amp; Visual Design Lead</div>
+                </div>
+              </div>
+              <button type="button" class="btn-follow" data-talent-id="sample-t2" data-talent-name="Sara Lindqvist" aria-label="Follow Sara">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </button>
+            </div>
+            <div class="talent-meta-strip">
+              <div class="rating-group">
+                <span class="rating-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                <span class="rating-score">4.9</span>
+                <span class="rating-count">(41)</span>
+              </div>
+              <div class="talent-rate-display" data-hourly-usd="95" data-price-usd="95">
+                <span>$95</span><span class="talent-rate-unit"> / hr</span>
+              </div>
+            </div>
+            <div class="talent-skills" style="margin-top: 10px;">
+              <span class="chip">Figma</span>
+              <span class="chip">Design Tokens</span>
+              <span class="chip">UI/UX</span>
+            </div>
+          </div>
+          <div style="margin-top: 14px;">
+            <a href="{{ url_for('main.explore') }}" class="btn btn-outline btn-full btn-sm">View Profile</a>
+          </div>
+        </div>
+
+        <div class="talent-card" data-available="true">
+          <div>
+            <div class="talent-card-header">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="avatar-initials avatar-initials--slate">KC</div>
+                <div class="talent-info">
+                  <div class="talent-name">Kai Chen</div>
+                  <div class="talent-title">Native iOS &amp; CoreML Architect</div>
+                </div>
+              </div>
+              <button type="button" class="btn-follow" data-talent-id="sample-t3" data-talent-name="Kai Chen" aria-label="Follow Kai">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </button>
+            </div>
+            <div class="talent-meta-strip">
+              <div class="rating-group">
+                <span class="rating-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                <span class="rating-score">5.0</span>
+                <span class="rating-count">(19)</span>
+              </div>
+              <div class="talent-rate-display" data-hourly-usd="110" data-price-usd="110">
+                <span>$110</span><span class="talent-rate-unit"> / hr</span>
+              </div>
+            </div>
+            <div class="talent-skills" style="margin-top: 10px;">
+              <span class="chip">Swift</span>
+              <span class="chip">SwiftUI</span>
+              <span class="chip">CoreML</span>
+            </div>
+          </div>
+          <div style="margin-top: 14px;">
+            <a href="{{ url_for('main.explore') }}" class="btn btn-outline btn-full btn-sm">View Profile</a>
+          </div>
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     5. TRANSPARENT PRICING & FEES SECTION (Part 2, Item 8)
+     Plain comparison table for Client fee vs Freelancer fee.
+     ======================================================================== -->
+<section class="section-fees reveal-on-scroll" id="fees" aria-labelledby="fees-heading">
+  <div class="container">
+    <div class="section-header" style="align-items: center;">
+      <div>
+        <div class="section-label">Transparent Economics</div>
+        <h2 class="section-title" id="fees-heading">Zero Hidden Platform Fees</h2>
+      </div>
+
+      <!-- Segmented Switch: Client Fee vs Freelancer Fee -->
+      <div class="segmented" role="tablist" data-toggle-group="fees-mode" aria-label="Fee Breakdown Switcher">
+        <span class="segmented__indicator" aria-hidden="true"></span>
+        <button type="button" class="segmented__btn is-active" role="tab" aria-selected="true" data-toggle-target="client">Client Pricing</button>
+        <button type="button" class="segmented__btn" role="tab" aria-selected="false" data-toggle-target="freelancer">Freelancer Pricing</button>
+      </div>
+    </div>
+
+    <div class="fees-table-container">
+      <!-- Client Fee Breakdown Table -->
+      <div class="fees-panel" id="fees-panel-client">
+        <table class="fees-table" role="table">
+          <thead>
+            <tr>
+              <th scope="col">Service Item</th>
+              <th scope="col">WorkBridge Rate</th>
+              <th scope="col">What is Included</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Project Posting</strong></td>
+              <td><span class="fee-highlight">$0</span></td>
+              <td>Unlimited job listings, applicant screening, and direct candidate messaging.</td>
+            </tr>
+            <tr>
+              <td><strong>Milestone Escrow</strong></td>
+              <td><span class="fee-highlight">0% fee</span></td>
+              <td>Secure holding of milestone deposits until you inspect and approve deliverables.</td>
+            </tr>
+            <tr>
+              <td><strong>Payment Processing</strong></td>
+              <td><span class="fee-highlight">3.0%</span></td>
+              <td>Standard payment gateway settlement, automated invoice generation, and VAT receipts.</td>
+            </tr>
+            <tr>
+              <td><strong>Dispute Mediation</strong></td>
+              <td><span class="fee-highlight">Included</span></td>
+              <td>Free mediation support on milestones in case of scope misunderstandings.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Freelancer Fee Breakdown Table -->
+      <div class="fees-panel" id="fees-panel-freelancer" style="display: none; opacity: 0;">
+        <table class="fees-table" role="table">
+          <thead>
+            <tr>
+              <th scope="col">Service Item</th>
+              <th scope="col">WorkBridge Rate</th>
+              <th scope="col">What is Included</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Proposal Submissions</strong></td>
+              <td><span class="fee-highlight">$0</span></td>
+              <td>Pitch on open projects without paying for connects or subscription tiers.</td>
+            </tr>
+            <tr>
+              <td><strong>Contract Service Fee</strong></td>
+              <td><span class="fee-highlight">8.0%</span></td>
+              <td>Flat transparent fee on released milestones. No sliding tiers or penalties.</td>
+            </tr>
+            <tr>
+              <td><strong>Payment Protection</strong></td>
+              <td><span class="fee-highlight">Guaranteed</span></td>
+              <td>Funds are funded into escrow before work begins, eliminating client default risk.</td>
+            </tr>
+            <tr>
+              <td><strong>Direct Withdrawals</strong></td>
+              <td><span class="fee-highlight">Instant</span></td>
+              <td>Instant payout to bank transfer or global payment rails upon milestone release.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     6. HOW IT WORKS (Sliding Tabs & 60ms Staggered Animation)
+     ======================================================================== -->
+<section class="section-hiw reveal-on-scroll" id="how-it-works" aria-labelledby="hiw-heading">
+  <div class="container">
+    <div class="section-header" style="align-items: center;">
+      <div>
+        <div class="section-label">Process</div>
+        <h2 class="section-title" id="hiw-heading">How WorkBridge Works</h2>
+      </div>
+
+      <!-- Segmented Role Switcher -->
+      <div class="segmented" role="tablist" data-toggle-group="hiw-role" aria-label="Workflow Guide Switcher">
+        <span class="segmented__indicator" aria-hidden="true"></span>
+        <button type="button" class="segmented__btn is-active" role="tab" aria-selected="true" data-toggle-target="freelancer">For Freelancers</button>
+        <button type="button" class="segmented__btn" role="tab" aria-selected="false" data-toggle-target="client">For Clients</button>
+      </div>
+    </div>
+
+    <!-- Freelancer Workflow Panel -->
+    <div class="hiw-panel is-active" data-role="freelancer">
+      <div class="hiw-steps-track">
+        <div class="hiw-step-card">
+          <div class="step-number">01</div>
+          <div class="step-title">Craft Your Profile</div>
+          <p class="step-desc">
+            Highlight your verified disciplines, past deliverables, day rates, and verified GitHub/portfolio artifacts.
+          </p>
+        </div>
+
+        <div class="hiw-step-card">
+          <div class="step-number">02</div>
+          <div class="step-title">Pitch Real Projects</div>
+          <p class="step-desc">
+            Filter high-intent listings by rate type and scope. Submit concise milestone estimates directly to founders.
+          </p>
+        </div>
+
+        <div class="hiw-step-card">
+          <div class="step-number">03</div>
+          <div class="step-title">Funded Escrow Agreements</div>
+          <p class="step-desc">
+            Never begin work at financial risk. Clients deposit milestone funds in escrow before development commences.
+          </p>
+        </div>
+
+        <div class="hiw-step-card">
+          <div class="step-number">04</div>
+          <div class="step-title">Deliver &amp; Get Paid</div>
+          <p class="step-desc">
+            Submit code and assets into the contract workspace. Milestones release automatically upon client sign-off.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client Workflow Panel -->
+    <div class="hiw-panel" data-role="client" style="display: none;">
+      <div class="hiw-steps-track">
+        <div class="hiw-step-card">
+          <div class="step-number">01</div>
+          <div class="step-title">Post Your Project</div>
+          <p class="step-desc">
+            Define deliverables, tech stack requirements, timeline, and budget. Takes under 3 minutes with zero upfront fees.
+          </p>
+        </div>
+
+        <div class="hiw-step-card">
+          <div class="step-number">02</div>
+          <div class="step-title">Review Direct Proposals</div>
+          <p class="step-desc">
+            Compare bids from vetted engineers and designers with transparent portfolio links and genuine past reviews.
+          </p>
+        </div>
+
+        <div class="hiw-step-card">
+          <div class="step-number">03</div>
+          <div class="step-title">Lock Milestones in Escrow</div>
+          <p class="step-desc">
+            Deposit project funds into escrow. Funds are securely held while your specialist develops the deliverable.
+          </p>
+        </div>
+
+        <div class="hiw-step-card">
+          <div class="step-number">04</div>
+          <div class="step-title">Review &amp; Release Payment</div>
+          <p class="step-desc">
+            Inspect work, request revisions if needed, and release payment with one click. Build long-term talent relationships.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================================================
+     7. TESTIMONIALS (Clients / Freelancers Segmented Toggle)
+     ======================================================================== -->
+<section class="section-testimonials reveal-on-scroll" id="testimonials" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="section-header" style="align-items: center;">
+      <div>
+        <div class="section-label">Trust &amp; Reputation</div>
+        <h2 class="section-title" id="testimonials-heading">Words From The Network</h2>
+      </div>
+
+      <!-- Segmented Switch: Clients vs Freelancers -->
+      <div class="segmented" role="tablist" data-toggle-group="testimonials-role" aria-label="Customer Quotes Switcher">
+        <span class="segmented__indicator" aria-hidden="true"></span>
+        <button type="button" class="segmented__btn is-active" role="tab" aria-selected="true" data-toggle-target="clients">From Clients</button>
+        <button type="button" class="segmented__btn" role="tab" aria-selected="false" data-toggle-target="freelancers">From Freelancers</button>
+      </div>
+    </div>
+
+    <!-- Clients Testimonials Grid -->
+    <div class="testimonials-grid" id="testimonials-clients">
+      <div class="testimonial-card">
+        <blockquote class="testimonial-quote">
+          &ldquo;WorkBridge cut our senior contract hiring timeline from six weeks to four days. The quality of proposals was immediately distinct from typical freelance platforms.&rdquo;
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="avatar-initials" style="width: 36px; height: 36px; font-size: 12px; background-color: var(--accent);">MV</div>
+          <div>
+            <div class="author-name">Marcus Vance</div>
+            <div class="author-role">Head of Engineering &middot; Kinetik Technologies</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <blockquote class="testimonial-quote">
+          &ldquo;Being able to review candidate GitHub repos and verify milestone completion before releasing escrow gave our executive team complete peace of mind.&rdquo;
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="avatar-initials avatar-initials--slate" style="width: 36px; height: 36px; font-size: 12px;">DA</div>
+          <div>
+            <div class="author-name">David Alvarez</div>
+            <div class="author-role">VP Product &middot; Aethel Research</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <blockquote class="testimonial-quote">
+          &ldquo;Zero automated spam proposals. Every freelancer who reached out had actually read our architectural specification document.&rdquo;
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="avatar-initials avatar-initials--terracotta" style="width: 36px; height: 36px; font-size: 12px;">SL</div>
+          <div>
+            <div class="author-name">Sophia Laurent</div>
+            <div class="author-role">Founder &middot; Crest Health</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Freelancers Testimonials Grid -->
+    <div class="testimonials-grid" id="testimonials-freelancers" style="display: none; opacity: 0;">
+      <div class="testimonial-card">
+        <blockquote class="testimonial-quote">
+          &ldquo;No race-to-the-bottom bidding. Clients here respect domain depth and fair day rates, with milestone funds deposited upfront.&rdquo;
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="avatar-initials avatar-initials--terracotta" style="width: 36px; height: 36px; font-size: 12px;">ER</div>
+          <div>
+            <div class="author-name">Elena Rostova</div>
+            <div class="author-role">Staff UX Architect &middot; Independent</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <blockquote class="testimonial-quote">
+          &ldquo;Milestone escrow meant I could focus entirely on shipping high-performance code with zero payment anxiety.&rdquo;
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="avatar-initials" style="width: 36px; height: 36px; font-size: 12px; background-color: #37536D;">TC</div>
+          <div>
+            <div class="author-name">Tariq Chen</div>
+            <div class="author-role">Distributed Systems Engineer &middot; Independent</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <blockquote class="testimonial-quote">
+          &ldquo;I transitioned from agency work to full-time independent contracting exclusively through WorkBridge projects.&rdquo;
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="avatar-initials" style="width: 36px; height: 36px; font-size: 12px; background-color: #6C584C;">AV</div>
+          <div>
+            <div class="author-name">Ananya Verma</div>
+            <div class="author-role">AI &amp; Data Consultant &middot; Independent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================================================
+     8. FAQ SECTION (Category Tabs + Rotating Chevron Accordion)
+     ======================================================================== -->
+<section class="section-faq reveal-on-scroll" id="faq" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="faq-layout">
+
+      <div>
+        <div class="section-label">Questions &amp; Answers</div>
+        <h2 class="section-title" id="faq-heading">Everything You Need to Know</h2>
+        <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-top: 12px;">
+          Have questions about contract mechanics, escrow releases, or platform policies?
+        </p>
+
+        <!-- Category Tabs -->
+        <div class="faq-category-chips" role="group" aria-label="Filter FAQ topics" style="margin-top: 20px;">
+          <button type="button" class="chip-toggle is-active" data-chip-group="faq-cats" data-category="all" aria-pressed="true">All Topics</button>
+          <button type="button" class="chip-toggle" data-chip-group="faq-cats" data-category="payments" aria-pressed="false">Payments</button>
+          <button type="button" class="chip-toggle" data-chip-group="faq-cats" data-category="contracts" aria-pressed="false">Contracts</button>
+          <button type="button" class="chip-toggle" data-chip-group="faq-cats" data-category="safety" aria-pressed="false">Safety</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="accordion" role="region" aria-label="Frequently asked questions">
+
+          <!-- Question 1: Payments -->
+          <div class="accordion-item" data-faq-category="payments">
+            <button
+              type="button"
+              class="accordion-trigger"
+              id="faq-btn-1"
+              aria-expanded="false"
+              aria-controls="faq-panel-1"
+            >
+              <span>How does milestone escrow work on WorkBridge?</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="accordion-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="accordion-content">
+                When a client accepts a proposal, the agreed milestone amount is funded into escrow. The specialist completes the deliverables knowing funds are locked. Upon client inspection and sign-off, funds release instantly.
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 2: Payments -->
+          <div class="accordion-item" data-faq-category="payments">
+            <button
+              type="button"
+              class="accordion-trigger"
+              id="faq-btn-2"
+              aria-expanded="false"
+              aria-controls="faq-panel-2"
+            >
+              <span>What fees does WorkBridge charge?</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="accordion-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="accordion-content">
+                Posting a job on WorkBridge is completely free for clients. We charge a flat, transparent 8% service fee on released milestones for freelancers with zero hidden subscription costs or pay-to-bid fees.
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 3: Safety -->
+          <div class="accordion-item" data-faq-category="safety">
+            <button
+              type="button"
+              class="accordion-trigger"
+              id="faq-btn-3"
+              aria-expanded="false"
+              aria-controls="faq-panel-3"
+            >
+              <span>How do clients verify freelancer qualifications?</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="accordion-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="accordion-content">
+                Profiles display verified past contracts, ratings left by confirmed clients upon project completion, direct GitHub/portfolio repositories, and verified skill badges. We do not permit anonymous or fake reviews.
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 4: Contracts -->
+          <div class="accordion-item" data-faq-category="contracts">
+            <button
+              type="button"
+              class="accordion-trigger"
+              id="faq-btn-4"
+              aria-expanded="false"
+              aria-controls="faq-panel-4"
+            >
+              <span>Can I work on both fixed-price and hourly contracts?</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="accordion-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="accordion-content">
+                Yes. WorkBridge supports both milestone-based fixed projects and hourly consulting agreements with clear scope tracking and deliverable verification.
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 5: Safety -->
+          <div class="accordion-item" data-faq-category="safety">
+            <button
+              type="button"
+              class="accordion-trigger"
+              id="faq-btn-5"
+              aria-expanded="false"
+              aria-controls="faq-panel-5"
+            >
+              <span>How are project disputes and revisions handled?</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="accordion-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="accordion-content">
+                Clients can request revisions on any milestone submission with constructive feedback directly in the contract workspace. In rare cases where parties disagree, support mediation is available.
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 6: Contracts -->
+          <div class="accordion-item" data-faq-category="contracts">
+            <button
+              type="button"
+              class="accordion-trigger"
+              id="faq-btn-6"
+              aria-expanded="false"
+              aria-controls="faq-panel-6"
+            >
+              <span>How do I get started as a freelancer or client?</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="accordion-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6">
+              <div class="accordion-content">
+                Registration takes under two minutes. Choose whether you are hiring talent or looking for contracts, complete your profile, and start browsing open opportunities immediately.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     9. FINAL CTA BAND
+     ======================================================================== -->
+<section class="section-cta-band reveal-on-scroll" aria-label="Get Started Call to Action">
+  <div class="container">
+    <div class="cta-band-content">
+      <div class="cta-band-text">
+        <h2 class="cta-band-title">Start your next chapter on WorkBridge.</h2>
+        <p class="cta-band-sub">
+          Whether you&rsquo;re scaling engineering capacity or looking for your next high-impact freelance contract.
+        </p>
+      </div>
+
+      <div class="cta-band-actions">
+        <a href="{{ url_for('auth.register') }}?role=client" class="btn btn-lg btn-cta-light">
+          Post a Project
+        </a>
+        <a href="{{ url_for('auth.register') }}?role=freelancer" class="btn btn-lg btn-cta-outline-light">
+          Find Work as a Freelancer
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

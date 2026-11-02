@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Login — WorkBridge{% endblock %}
+{% block meta_description %}Log in to your WorkBridge account to access your freelancer or client dashboard.{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<section class="auth-section" aria-label="Login">
+  <div class="auth-container">
+
+    <!-- Header -->
+    <div class="auth-header">
+      <a href="{{ url_for('main.home') }}" class="auth-brand" aria-label="Back to WorkBridge home">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="url(#loginGrad)"/>
+          <path d="M10 18L18 10L26 18L18 26L10 18Z" fill="white" opacity="0.9"/>
+          <defs>
+            <linearGradient id="loginGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5145E5"/><stop offset="1" stop-color="#8B5CF6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-text">WorkBridge</span>
+      </a>
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Log in to your WorkBridge account to continue</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="auth-card">
+      <form
+        method="POST"
+        action="{{ url_for('auth.login') }}"
+        class="auth-form"
+        id="login-form"
+        novalidate
+      >
+        <!-- CSRF Token -->
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+        <!-- Email or Username -->
+        <div class="form-group">
+          <label for="identifier" class="form-label">Email or Username</label>
+          <input
+            type="text"
+            id="identifier"
+            name="identifier"
+            class="form-input"
+            value="{{ identifier or '' }}"
+            placeholder="Enter your email or username"
+            autocomplete="username"
+            required
+            aria-required="true"
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <div class="input-password-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-input"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+              aria-required="true"
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              aria-label="Toggle password visibility"
+              data-target="password"
+            >
+              <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="login-submit-btn">
+          Log In →
+        </button>
+
+        <!-- Register link -->
+        <p class="auth-switch">
+          Don't have an account?
+          <a href="{{ url_for('auth.register') }}" class="auth-link" id="login-to-register-link">Create one free</a>
+        </p>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

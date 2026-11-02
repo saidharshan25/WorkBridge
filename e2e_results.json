@@ -1,0 +1,945 @@
+{
+  "results": [
+    {
+      "stage": "Stage 3",
+      "action": "Register client alex_client_demo",
+      "expected": "HTTP 200, success flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 3",
+      "action": "Client stored in MongoDB",
+      "expected": "Document exists with role=client",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 3",
+      "action": "Client password is hashed",
+      "expected": "password_hash present, no plain text",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 3",
+      "action": "Register freelancer jordan_freelancer_demo",
+      "expected": "HTTP 200, success flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 3",
+      "action": "Freelancer stored in MongoDB",
+      "expected": "Document exists with role=freelancer",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 3",
+      "action": "Freelancer password is hashed",
+      "expected": "password_hash present, no plain text",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 3",
+      "action": "Client login by email",
+      "expected": "302 redirect to /client/dashboard",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 3",
+      "action": "Client dashboard loads",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 3",
+      "action": "Freelancer login by email",
+      "expected": "302 redirect to /freelancer/dashboard",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 3",
+      "action": "Freelancer dashboard loads",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 3",
+      "action": "Freelancer blocked from client dashboard",
+      "expected": "302 to freelancer dashboard",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 3",
+      "action": "Invalid login rejected",
+      "expected": "Error message shown",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 3",
+      "action": "Client blocked from freelancer dashboard",
+      "expected": "302 to client dashboard",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 4",
+      "action": "Update freelancer profile",
+      "expected": "HTTP 200, profile updated flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 4",
+      "action": "Profile saved in MongoDB",
+      "expected": "Document with title 'Full Stack Python Developer'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 4",
+      "action": "Location saved",
+      "expected": "Chennai, India",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 4",
+      "action": "Hourly rate saved",
+      "expected": "800.0",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 4",
+      "action": "Add 7 skills to profile",
+      "expected": "All skills added",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 4",
+      "action": "Duplicate skill rejected",
+      "expected": "Warning flash shown",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 4",
+      "action": "7 skills stored in MongoDB",
+      "expected": "Skills list has 7 entries",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 4",
+      "action": "Remove skill CSS",
+      "expected": "Success",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 4",
+      "action": "Profile page loads",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 4",
+      "action": "Public freelancer profile loads",
+      "expected": "HTTP 200 with freelancer name",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 4",
+      "action": "Invalid profile (empty name) rejected",
+      "expected": "Error flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 5",
+      "action": "Client creates job posting",
+      "expected": "HTTP 200, success flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 5",
+      "action": "Job stored in MongoDB",
+      "expected": "Document with status=open",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 5",
+      "action": "Correct client ID on job",
+      "expected": "client_id matches",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 5",
+      "action": "Budget correct",
+      "expected": "25000.0",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 5",
+      "action": "Job appears on public job board",
+      "expected": "Job title in page",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 5",
+      "action": "Job detail page loads",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 5",
+      "action": "Client can view own job",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 5",
+      "action": "Client can edit own job",
+      "expected": "HTTP 200 with success flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 6",
+      "action": "Freelancer opens job board",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 6",
+      "action": "Search for job by title",
+      "expected": "Job found",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 6",
+      "action": "Filter by Web Development",
+      "expected": "Job in results",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 6",
+      "action": "Filter by Python skill",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 6",
+      "action": "Open sample job detail",
+      "expected": "HTTP 200 with correct data",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 6",
+      "action": "Submit proposal",
+      "expected": "HTTP 200, success flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 6",
+      "action": "Proposal stored in MongoDB",
+      "expected": "Document with status=pending",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 6",
+      "action": "Proposed rate correct",
+      "expected": "23000.0",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 6",
+      "action": "Duplicate proposal rejected",
+      "expected": "Already applied message",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 7",
+      "action": "Client dashboard shows job",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 7",
+      "action": "Client views proposals for job",
+      "expected": "HTTP 200 with Jordan Freelancer",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 7",
+      "action": "Accept proposal and create contract",
+      "expected": "HTTP 200, success flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 7",
+      "action": "Contract created in MongoDB",
+      "expected": "status=pending_acceptance",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 7",
+      "action": "Contract has correct agreed_amount",
+      "expected": "23000.0",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 7",
+      "action": "Initial milestone created",
+      "expected": "Milestone document exists",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 7",
+      "action": "Proposal status changed to accepted",
+      "expected": "status=accepted",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 7",
+      "action": "Job status changed to closed",
+      "expected": "status=closed",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 7",
+      "action": "Duplicate contract creation prevented",
+      "expected": "Error flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 7",
+      "action": "Contract offer notification created for freelancer",
+      "expected": "Notification exists",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Freelancer views contract",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Freelancer accepts contract offer",
+      "expected": "HTTP 200, success flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Contract status changed to active",
+      "expected": "status=active",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Client funds simulated escrow for contract",
+      "expected": "HTTP 200, funded",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Payment record status is funded",
+      "expected": "status=funded",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Payment amount is 23,000",
+      "expected": "23000.0",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Create Milestone 1: UI Development",
+      "expected": "HTTP 200, success flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Create Milestone 2: Backend Development",
+      "expected": "HTTP 200, success flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Create Milestone 3: Final Integration and Testing",
+      "expected": "HTTP 200, success flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "3 custom milestones created in MongoDB",
+      "expected": "Count = 3",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Freelancer submits Milestone 1",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Client approves Milestone 1",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Freelancer submits Milestone 2",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Freelancer cannot approve own milestone",
+      "expected": "Unauthorized / blocked",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Client requests revision with feedback",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Freelancer resubmits revised work",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Freelancer submits Milestone 3",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Client completes contract",
+      "expected": "HTTP 200, success",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 8",
+      "action": "Contract status is completed in MongoDB",
+      "expected": "status=completed",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 9",
+      "action": "Client sends message to freelancer",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 9",
+      "action": "Client views message history",
+      "expected": "HTTP 200 with message content",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 9",
+      "action": "Client inbox loads",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 9",
+      "action": "Freelancer replies to client",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 9",
+      "action": "Freelancer inbox loads",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 9",
+      "action": "Real-time updates endpoint responds with JSON",
+      "expected": "HTTP 200, json messages",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 9",
+      "action": "Messages stored in MongoDB",
+      "expected": "Count >= 2",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 9",
+      "action": "Freelancer has notifications in MongoDB",
+      "expected": "Count: 8",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 9",
+      "action": "Client has notifications in MongoDB",
+      "expected": "Count: 7",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 10",
+      "action": "Client accesses review form",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 10",
+      "action": "Client submits 5-star review for freelancer",
+      "expected": "HTTP 200, success flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 10",
+      "action": "Review stored in MongoDB with rating 5",
+      "expected": "rating=5",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 10",
+      "action": "Duplicate review prevented",
+      "expected": "Error flash or redirect",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 10",
+      "action": "Freelancer submits reciprocal review for client",
+      "expected": "HTTP 200, success",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 10",
+      "action": "Public freelancer profile reflects rating",
+      "expected": "HTTP 200 with 5.0 rating",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 11",
+      "action": "Client opens contract payment section",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 11",
+      "action": "Payment section shows agreed amount of 23,000",
+      "expected": "23000 in page",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 11",
+      "action": "Client releases simulated payment to freelancer",
+      "expected": "HTTP 200, released flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 11",
+      "action": "Final payment state in MongoDB is released",
+      "expected": "status=released",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 11",
+      "action": "Audit trail records release event",
+      "expected": "action=payment_released in trail",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 11",
+      "action": "Invoice loads with WorkBridge branding",
+      "expected": "WorkBridge in invoice",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 11",
+      "action": "Invoice displays client name Alex Client",
+      "expected": "Alex Client in invoice",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 11",
+      "action": "Invoice displays freelancer name Jordan Freelancer",
+      "expected": "Jordan Freelancer in invoice",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 11",
+      "action": "Invoice shows 23,000 amount",
+      "expected": "23000 in invoice",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 11",
+      "action": "Invoice clearly displays simulation disclaimer",
+      "expected": "Simulation notice in page",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 11",
+      "action": "Payment receipt loads",
+      "expected": "HTTP 200",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 11",
+      "action": "Unauthenticated invoice access blocked",
+      "expected": "302 redirect to login",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Logged-out access to Client dashboard blocked",
+      "expected": "302 redirect to /login",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Logged-out access to Freelancer dashboard blocked",
+      "expected": "302 redirect to /login",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Logged-out access to Contracts dashboard blocked",
+      "expected": "302 redirect to /login",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Logged-out access to Messages inbox blocked",
+      "expected": "302 redirect to /login",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Logged-out access to Notification center blocked",
+      "expected": "302 redirect to /login",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Third party cannot view another user's contract",
+      "expected": "302 redirect",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Third party cannot view another user's invoice",
+      "expected": "403 or 302",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Client cannot edit another client's job",
+      "expected": "Unauthorized flash / redirect",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Non-participant cannot access review form",
+      "expected": "Warning flash / redirect",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Invalid ObjectId in job route safely handled",
+      "expected": "No 500 error",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Invalid ObjectId in contract route safely handled",
+      "expected": "No 500 error",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Freelancer blocked from job creation route",
+      "expected": "302 redirect",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 12",
+      "action": "Client blocked from proposal application form",
+      "expected": "Warning flash",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Page render: Landing page",
+      "expected": "HTTP 200 with 'WorkBridge'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Page render: Explore talent",
+      "expected": "HTTP 200 with 'Explore'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Page render: Job board",
+      "expected": "HTTP 200 with 'Jobs'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Page render: Login page",
+      "expected": "HTTP 200 with 'Log In'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Page render: Registration page",
+      "expected": "HTTP 200 with 'Create your account'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Page render: Health check endpoint",
+      "expected": "HTTP 200 with 'healthy'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Client view: Client dashboard",
+      "expected": "HTTP 200 with 'Dashboard'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Client view: Post new job form",
+      "expected": "HTTP 200 with 'Post a New Job'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Client view: Client job detail & proposals",
+      "expected": "HTTP 200 with 'Proposals'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Client view: Client contracts dashboard",
+      "expected": "HTTP 200 with 'Contracts'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Client view: Client contract detail",
+      "expected": "HTTP 200 with 'Contract'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Client view: Simulated escrow workspace",
+      "expected": "HTTP 200 with 'Escrow'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Client view: Contract invoice",
+      "expected": "HTTP 200 with 'Invoice'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Client view: Client messaging inbox",
+      "expected": "HTTP 200 with 'Messages'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Client view: Client notification center",
+      "expected": "HTTP 200 with 'Notification'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Freelancer view: Freelancer dashboard",
+      "expected": "HTTP 200 with 'Dashboard'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Freelancer view: Freelancer own profile",
+      "expected": "HTTP 200 with 'Profile'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Freelancer view: Freelancer profile edit form",
+      "expected": "HTTP 200 with 'Edit Profile'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Freelancer view: Freelancer proposals tracking",
+      "expected": "HTTP 200 with 'Proposals'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Freelancer view: Freelancer contracts dashboard",
+      "expected": "HTTP 200 with 'Contracts'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Freelancer view: Freelancer contract detail",
+      "expected": "HTTP 200 with 'Contract'",
+      "actual": "OK",
+      "status": "PASS"
+    },
+    {
+      "stage": "Stage 13",
+      "action": "Freelancer view: Public profile view",
+      "expected": "HTTP 200 with 'Jordan Freelancer'",
+      "actual": "OK",
+      "status": "PASS"
+    }
+  ],
+  "db_records": {
+    "client_user_id": "6ae8b5c6405c7cb461ecec38",
+    "freelancer_user_id": "6ae8b5c6405c7cb461ecec39",
+    "job_id": "6ae8b5c7405c7cb461ecec3b",
+    "proposal_id": "6ae8b5c7405c7cb461ecec3c",
+    "contract_id": "6ae8b5c8405c7cb461ecec3e",
+    "users_count": 3,
+    "freelancer_profiles_count": 1,
+    "jobs_count": 1,
+    "proposals_count": 1,
+    "contracts_count": 1,
+    "milestones_count": 4,
+    "messages_count": 3,
+    "notifications_count": 18,
+    "reviews_count": 2,
+    "payments_count": 1
+  }
+}

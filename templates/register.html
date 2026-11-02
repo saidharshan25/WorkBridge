@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account — WorkBridge{% endblock %}
+{% block meta_description %}Join WorkBridge as a freelancer or client. Showcase your talent or discover skilled professionals.{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<section class="auth-section" aria-label="Register">
+  <div class="auth-container auth-container--wide">
+
+    <!-- Header -->
+    <div class="auth-header">
+      <a href="{{ url_for('main.home') }}" class="auth-brand" aria-label="Back to WorkBridge home">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="url(#regGrad)"/>
+          <path d="M10 18L18 10L26 18L18 26L10 18Z" fill="white" opacity="0.9"/>
+          <defs>
+            <linearGradient id="regGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5145E5"/><stop offset="1" stop-color="#8B5CF6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-text">WorkBridge</span>
+      </a>
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-subtitle">Join WorkBridge and start your journey today</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="auth-card">
+      <form
+        method="POST"
+        action="{{ url_for('auth.register') }}"
+        class="auth-form"
+        id="register-form"
+        novalidate
+      >
+        <!-- CSRF Token -->
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+        <!-- Account Type — shown FIRST for clear context -->
+        <div class="form-group">
+          <label class="form-label">Account Type <span class="form-required" aria-label="required">*</span></label>
+          <div class="role-selector" role="group" aria-label="Choose account type">
+
+            <label class="role-option {% if (form_data.get('role') or prefill_role) == 'freelancer' %}role-option--selected{% endif %}" id="role-freelancer-label">
+              <input
+                type="radio"
+                name="role"
+                value="freelancer"
+                class="role-radio"
+                id="role-freelancer"
+                {% if (form_data.get('role') or prefill_role) == 'freelancer' %}checked{% endif %}
+                required
+              />
+              <div class="role-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                </svg>
+              </div>
+              <div class="role-info">
+                <span class="role-name">Freelancer</span>
+                <span class="role-desc">Showcase &amp; get hired</span>
+              </div>
+              <div class="role-check" aria-hidden="true">✓</div>
+            </label>
+
+            <label class="role-option {% if (form_data.get('role') or prefill_role) == 'client' %}role-option--selected{% endif %}" id="role-client-label">
+              <input
+                type="radio"
+                name="role"
+                value="client"
+                class="role-radio"
+                id="role-client"
+                {% if (form_data.get('role') or prefill_role) == 'client' %}checked{% endif %}
+                required
+              />
+              <div class="role-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+                </svg>
+              </div>
+              <div class="role-info">
+                <span class="role-name">Client</span>
+                <span class="role-desc">Find &amp; hire talent</span>
+              </div>
+              <div class="role-check" aria-hidden="true">✓</div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="full_name" class="form-label">Full Name <span class="form-required" aria-label="required">*</span></label>
+          <input
+            type="text"
+            id="full_name"
+            name="full_name"
+            class="form-input"
+            value="{{ form_data.get('full_name', '') }}"
+            placeholder="e.g. Alex Johnson"
+            autocomplete="name"
+            required
+            aria-required="true"
+          />
+        </div>
+
+        <!-- Username -->
+        <div class="form-group">
+          <label for="username" class="form-label">Username <span class="form-required" aria-label="required">*</span></label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-input"
+            value="{{ form_data.get('username', '') }}"
+            placeholder="e.g. alexjohnson"
+            autocomplete="username"
+            required
+            aria-required="true"
+          />
+          <span class="form-hint">This is your public handle on WorkBridge.</span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address <span class="form-required" aria-label="required">*</span></label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-input"
+            value="{{ form_data.get('email', '') }}"
+            placeholder="e.g. alex@example.com"
+            autocomplete="email"
+            required
+            aria-required="true"
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password" class="form-label">Password <span class="form-required" aria-label="required">*</span></label>
+          <div class="input-password-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-input"
+              placeholder="Minimum 8 characters"
+              autocomplete="new-password"
+              required
+              aria-required="true"
+              minlength="8"
+            />
+            <button type="button" class="toggle-password" aria-label="Toggle password visibility" data-target="password">
+              <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <span class="form-hint">Must be at least 8 characters long.</span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="confirm_password" class="form-label">Confirm Password <span class="form-required" aria-label="required">*</span></label>
+          <div class="input-password-wrap">
+            <input
+              type="password"
+              id="confirm_password"
+              name="confirm_password"
+              class="form-input"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              required
+              aria-required="true"
+            />
+            <button type="button" class="toggle-password" aria-label="Toggle confirm password visibility" data-target="confirm_password">
+              <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="register-submit-btn">
+          Create Account →
+        </button>
+
+        <!-- Login link -->
+        <p class="auth-switch">
+          Already have an account?
+          <a href="{{ url_for('auth.login') }}" class="auth-link" id="register-to-login-link">Log in</a>
+        </p>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  // Highlight role selector on radio change
+  document.querySelectorAll('.role-radio').forEach(function(radio) {
+    radio.addEventListener('change', function() {
+      document.querySelectorAll('.role-option').forEach(function(opt) {
+        opt.classList.remove('role-option--selected');
+      });
+      if (this.checked) {
+        this.closest('.role-option').classList.add('role-option--selected');
+      }
+    });
+  });
+</script>
+{% endblock %}

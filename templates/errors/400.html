@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}400 — Bad Request · WorkBridge{% endblock %}
+{% block body_class %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-section" aria-label="400 Bad Request">
+  <div class="container">
+    <div class="error-content">
+      <div class="error-code" aria-hidden="true">400</div>
+      <h1 class="error-title">Bad Request</h1>
+      <p class="error-desc">
+        The server could not understand the request due to invalid syntax or parameters.
+      </p>
+      <div class="error-actions">
+        <a href="{{ url_for('main.home') }}" class="btn btn-primary" id="error-400-home-btn">Go to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

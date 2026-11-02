@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}413 — File Too Large · WorkBridge{% endblock %}
+{% block body_class %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-section" aria-label="413 File Too Large">
+  <div class="container">
+    <div class="error-content">
+      <div class="error-code" aria-hidden="true">413</div>
+      <h1 class="error-title">File Exceeds Size Limit</h1>
+      <p class="error-desc">
+        The uploaded file is too large. Please select a smaller file (under 15 MB) and try again.
+      </p>
+      <div class="error-actions">
+        <a href="javascript:history.back()" class="btn btn-primary" id="error-413-back-btn">Go Back</a>
+        <a href="{{ url_for('main.home') }}" class="btn btn-outline" id="error-413-home-btn">Go to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

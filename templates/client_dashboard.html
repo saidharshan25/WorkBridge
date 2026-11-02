@@ -1,0 +1,413 @@
+{% extends "base.html" %}
+
+{% block title %}Client Dashboard — WorkBridge{% endblock %}
+{% block meta_description %}Manage your job postings, review applicant proposals, and connect with top freelance talent on WorkBridge.{% endblock %}
+{% block body_class %}page-dashboard{% endblock %}
+
+{% block content %}
+<section class="dashboard-section" aria-label="Client Dashboard" style="padding: var(--space-10) 0 var(--space-16); background: var(--bg); min-height: 80vh;">
+  <div class="container">
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--border);">
+      <div style="display: flex; align-items: center; gap: var(--space-4);">
+        <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--accent); color: var(--accent-text); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.4rem;" aria-hidden="true">
+          {{ user.full_name[:1].upper() if user.full_name else 'C' }}
+        </div>
+        <div class="dashboard-welcome">
+          <div class="badge badge-accent" style="margin-bottom: 4px;">Client Account</div>
+          <h1 style="font-family: var(--font-serif); font-size: var(--text-2xl); font-weight: 700; color: var(--text-primary); margin: 0 0 2px 0;">
+            Welcome back, {{ (user.full_name or user.username).split()[0] }}
+          </h1>
+          <p style="font-size: var(--text-xs); color: var(--text-secondary); margin: 0;">
+            @{{ user.username }} &middot; {{ user.email }}
+          </p>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+        <a href="{{ url_for('client.create_job') }}" class="btn btn-primary btn-sm" id="dash-post-job-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Post a New Job
+        </a>
+        <a href="{{ url_for('main.explore') }}" class="btn btn-outline btn-sm" id="dash-find-talent-btn">
+          Explore Talent
+        </a>
+      </div>
+    </div>
+
+    <!-- Metrics Cards Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-8);">
+      
+      <!-- Total Jobs -->
+      <div class="stat-card" style="padding: var(--space-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-subtle);">
+        <div style="color: var(--text-secondary); font-size: var(--text-xs); margin-bottom: 4px; font-weight: 500;">Total Jobs</div>
+        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--text-primary);">{{ total_jobs }}</div>
+      </div>
+
+      <!-- Open Jobs -->
+      <div class="stat-card" style="padding: var(--space-5); background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius-md); box-shadow: var(--shadow-subtle);">
+        <div style="color: var(--accent); font-size: var(--text-xs); margin-bottom: 4px; font-weight: 600;">Active / Open</div>
+        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--text-primary);">{{ open_jobs }}</div>
+      </div>
+
+      <!-- Closed Jobs -->
+      <div class="stat-card" style="padding: var(--space-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-subtle);">
+        <div style="color: var(--text-secondary); font-size: var(--text-xs); margin-bottom: 4px; font-weight: 500;">Completed / Closed</div>
+        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--text-primary);">{{ closed_jobs }}</div>
+      </div>
+
+      <!-- Total Proposals -->
+      <div class="stat-card" style="padding: var(--space-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-subtle);">
+        <div style="color: var(--text-secondary); font-size: var(--text-xs); margin-bottom: 4px; font-weight: 500;">Proposals Received</div>
+        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--text-primary);">{{ total_proposals }}</div>
+      </div>
+
+      <!-- Active Contracts -->
+      <div class="stat-card" style="padding: var(--space-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-subtle);">
+        <div style="color: var(--text-secondary); font-size: var(--text-xs); margin-bottom: 4px; font-weight: 500;">Active Contracts</div>
+        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--accent);">{{ active_contracts }}</div>
+      </div>
+
+      <!-- In Escrow -->
+      <div class="stat-card" style="padding: var(--space-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-subtle);">
+        <div style="color: var(--text-secondary); font-size: var(--text-xs); margin-bottom: 4px; font-weight: 500;">In Escrow</div>
+        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--text-primary);">${{ "%.2f"|format(in_escrow) }}</div>
+      </div>
+
+    </div>
+
+    <!-- My Jobs Section with Open / In Progress / Closed Segmented Tabs -->
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-8); box-shadow: var(--shadow-subtle);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-5); flex-wrap: wrap; gap: var(--space-3);">
+        <div>
+          <h2 style="font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 700; color: var(--text-primary); margin: 0 0 2px 0;">
+            My Job Postings
+          </h2>
+          <p style="font-size: var(--text-xs); color: var(--text-secondary); margin: 0;">
+            Track applicants, toggle job statuses, and review submissions
+          </p>
+        </div>
+
+        <!-- Segmented Tabs: Open / In progress / Closed -->
+        <div class="segmented segmented--sm" data-toggle-group="client-my-jobs" role="tablist" aria-label="Filter my job postings">
+          <button
+            type="button"
+            class="segmented__btn is-active"
+            data-target="jobs-open"
+            role="tab"
+            aria-selected="true"
+            onclick="
+              document.querySelectorAll('.client-job-row').forEach(row => {
+                row.style.display = row.getAttribute('data-status') === 'open' ? 'flex' : 'none';
+              });
+            "
+          >
+            Open
+            <span class="segmented__badge">{{ open_jobs }}</span>
+          </button>
+          <button
+            type="button"
+            class="segmented__btn"
+            data-target="jobs-inprogress"
+            role="tab"
+            aria-selected="false"
+            onclick="
+              document.querySelectorAll('.client-job-row').forEach(row => {
+                row.style.display = (row.getAttribute('data-status') === 'in_progress' || row.getAttribute('data-status') === 'active') ? 'flex' : 'none';
+              });
+            "
+          >
+            In Progress
+            <span class="segmented__badge">{{ active_contracts }}</span>
+          </button>
+          <button
+            type="button"
+            class="segmented__btn"
+            data-target="jobs-closed"
+            role="tab"
+            aria-selected="false"
+            onclick="
+              document.querySelectorAll('.client-job-row').forEach(row => {
+                row.style.display = row.getAttribute('data-status') === 'closed' ? 'flex' : 'none';
+              });
+            "
+          >
+            Closed
+            <span class="segmented__badge">{{ closed_jobs }}</span>
+          </button>
+          <button
+            type="button"
+            class="segmented__btn"
+            data-target="jobs-all"
+            role="tab"
+            aria-selected="false"
+            onclick="
+              document.querySelectorAll('.client-job-row').forEach(row => { row.style.display = 'flex'; });
+            "
+          >
+            All
+            <span class="segmented__badge">{{ total_jobs }}</span>
+          </button>
+        </div>
+      </div>
+
+      {% if recent_jobs and recent_jobs|length > 0 %}
+        <div style="display: flex; flex-direction: column; gap: var(--space-3);" id="client-jobs-list">
+          {% for j in recent_jobs %}
+            <div
+              class="client-job-row"
+              data-status="{{ j.status }}"
+              style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-4) var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); flex-wrap: wrap; gap: var(--space-4);"
+            >
+              <div style="flex: 1; min-width: 260px;">
+                <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: 4px;">
+                  <span style="font-weight: 700; font-size: var(--text-base); color: var(--text-primary);">
+                    {{ j.title }}
+                  </span>
+                  {% if j.status == 'open' %}
+                    <span class="badge badge-accent">Open</span>
+                  {% else %}
+                    <span class="badge">Closed</span>
+                  {% endif %}
+                </div>
+
+                <div style="font-size: var(--text-xs); color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center;">
+                  <span>{{ j.category }}</span>
+                  <span>&middot;</span>
+                  <span>{% if j.budget is defined and j.budget is not none %}${{ "%.2f"|format(j.budget) }}{% else %}Negotiable{% endif %} {{ '/hr' if j.budget_type == 'hourly' else 'fixed' }}</span>
+                  <span>&middot;</span>
+                  <span><strong>{{ j.proposals_count }}</strong> applicant{{ 's' if j.proposals_count != 1 else '' }}</span>
+                  <span>&middot;</span>
+                  <span>Posted {{ j.created_at.strftime('%b %d, %Y') if j.created_at else 'recently' }}</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div style="display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap;">
+                <a href="{{ url_for('client.view_job', job_id=j._id) }}" class="btn btn-primary btn-sm">
+                  Applicants ({{ j.proposals_count }})
+                </a>
+                <a href="{{ url_for('client.edit_job', job_id=j._id) }}" class="btn btn-outline btn-sm">
+                  Edit
+                </a>
+                <a href="{{ url_for('jobs.view_job', job_id=j._id) }}" class="btn btn-outline btn-sm" target="_blank" title="Preview public listing">
+                  Preview
+                </a>
+                {% if j.status == 'open' %}
+                  <form method="POST" action="{{ url_for('client.close_job', job_id=j._id) }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to close this job?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <button type="submit" class="btn btn-outline btn-sm">
+                      Close
+                    </button>
+                  </form>
+                {% else %}
+                  <form method="POST" action="{{ url_for('client.reopen_job', job_id=j._id) }}" style="display: inline;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <button type="submit" class="btn btn-outline btn-sm">
+                      Reopen
+                    </button>
+                  </form>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div style="text-align: center; padding: var(--space-10) var(--space-4); border: 1px dashed var(--border); border-radius: var(--radius-sm);">
+          <h3 style="font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-2); color: var(--text-primary);">No jobs posted yet</h3>
+          <p style="font-size: var(--text-xs); color: var(--text-secondary); max-width: 420px; margin: 0 auto var(--space-5);">
+            Post your project description and requirements to receive proposals from vetted freelancers.
+          </p>
+          <a href="{{ url_for('client.create_job') }}" class="btn btn-primary btn-sm">
+            Post Your First Job
+          </a>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Proposals Review Section: Grid / List view toggle + Sort segmented control -->
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-8); box-shadow: var(--shadow-subtle);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-5); flex-wrap: wrap; gap: var(--space-3);">
+        <div>
+          <h2 style="font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 700; color: var(--text-primary); margin: 0 0 2px 0;">
+            Applicant Proposals
+          </h2>
+          <p style="font-size: var(--text-xs); color: var(--text-secondary); margin: 0;">
+            Review incoming proposals, compare bids, and hire freelancers
+          </p>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;">
+          <!-- Sort Segmented Control: Lowest Bid / Best Rated -->
+          <div class="segmented segmented--sm" data-toggle-group="client-proposal-sort" role="tablist" aria-label="Sort proposals">
+            <button
+              type="button"
+              class="segmented__btn is-active"
+              data-value="lowest"
+              role="tab"
+              aria-selected="true"
+              onclick="
+                const list = document.getElementById('client-proposals-container');
+                if (!list) return;
+                const items = Array.from(list.children);
+                items.sort((a, b) => parseFloat(a.getAttribute('data-rate') || 0) - parseFloat(b.getAttribute('data-rate') || 0));
+                items.forEach(it => list.appendChild(it));
+                window.wbAnnounce('Proposals sorted by lowest bid');
+              "
+            >
+              Lowest Bid
+            </button>
+            <button
+              type="button"
+              class="segmented__btn"
+              data-value="highest"
+              role="tab"
+              aria-selected="false"
+              onclick="
+                const list = document.getElementById('client-proposals-container');
+                if (!list) return;
+                const items = Array.from(list.children);
+                items.sort((a, b) => parseFloat(b.getAttribute('data-rate') || 0) - parseFloat(a.getAttribute('data-rate') || 0));
+                items.forEach(it => list.appendChild(it));
+                window.wbAnnounce('Proposals sorted by highest bid');
+              "
+            >
+              Highest Bid
+            </button>
+          </div>
+
+          <!-- Grid / List View Toggle -->
+          <div class="view-toggle" data-target="client-proposals-container" data-persist="wb-client-proposals-view" role="group" aria-label="Proposals layout">
+            <button type="button" class="view-toggle__btn is-active" data-view="grid" title="Grid view" aria-label="Grid view" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </button>
+            <button type="button" class="view-toggle__btn" data-view="list" title="List view" aria-label="List view" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {% if recent_proposals and recent_proposals|length > 0 %}
+        <div id="client-proposals-container" data-view-target="client-proposals-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-4);">
+          {% for p in recent_proposals %}
+            <div
+              class="proposal-card stat-card"
+              data-rate="{{ p.proposed_rate or 0 }}"
+              style="padding: var(--space-4) var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3);"
+            >
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); margin-bottom: 4px;">
+                  <div style="font-weight: 700; font-size: var(--text-sm); color: var(--text-primary);">
+                    <a href="{{ url_for('freelancer.public_profile', user_id=p.freelancer_id) }}" style="color: inherit; text-decoration: none;">
+                      {{ p.freelancer_name }}
+                    </a>
+                  </div>
+                  {% if p.status == 'pending' %}
+                    <span class="badge" style="background: var(--bg-inset); color: var(--secondary); border: 1px solid var(--secondary);">Pending</span>
+                  {% elif p.status == 'accepted' %}
+                    <span class="badge badge-accent">Accepted</span>
+                  {% else %}
+                    <span class="badge">{{ p.status|capitalize }}</span>
+                  {% endif %}
+                </div>
+
+                <div style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: 2px;">
+                  Applied for <strong>{{ p.job_title }}</strong>
+                </div>
+
+                <div style="font-size: var(--text-xs); color: var(--text-muted);">
+                  Rate: <strong>${{ "%.2f"|format(p.proposed_rate) if p.proposed_rate is defined and p.proposed_rate is not none else 'Fixed' }}</strong>
+                  {% if p.delivery_timeline %} &middot; Timeline: {{ p.delivery_timeline }}{% endif %}
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; padding-top: var(--space-2); border-top: 1px solid var(--border-subtle);">
+                <a href="{{ url_for('client.view_job', job_id=p.job_id) }}" class="btn btn-outline btn-sm">
+                  Review Details &rarr;
+                </a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p style="font-size: var(--text-xs); color: var(--text-secondary); margin: 0;">
+          No proposals received yet. Make sure your job postings are clear and competitive to attract applicants.
+        </p>
+      {% endif %}
+    </div>
+
+    <!-- Active Contracts & Milestones (Expandable Accordion Rows with Rotating Chevron) -->
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-8); box-shadow: var(--shadow-subtle);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-5); flex-wrap: wrap; gap: var(--space-3);">
+        <div>
+          <h2 style="font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 700; color: var(--text-primary); margin: 0 0 2px 0;">
+            Active Contracts &amp; Milestones
+          </h2>
+          <p style="font-size: var(--text-xs); color: var(--text-secondary); margin: 0;">
+            Expand each contract to view milestones, escrow funding, and deliverable reviews
+          </p>
+        </div>
+        <a href="{{ url_for('contracts.dashboard') }}" class="btn btn-outline btn-sm">
+          All Contracts ({{ total_contracts }}) &rarr;
+        </a>
+      </div>
+
+      {% if recent_contracts and recent_contracts|length > 0 %}
+        <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+          {% for c in recent_contracts %}
+            <div class="accordion-row">
+              <button
+                type="button"
+                class="accordion-row__header"
+                aria-expanded="false"
+              >
+                <div>
+                  <span style="font-weight: 600; font-size: var(--text-sm); color: var(--text-primary);">
+                    {{ c.title }}
+                  </span>
+                  <span style="font-size: var(--text-xs); color: var(--text-muted); margin-left: var(--space-2);">
+                    &middot; Freelancer: <strong>{{ c.freelancer_name }}</strong> &middot; ${{ "%.2f"|format(c.budget) if c.budget is defined and c.budget is not none else '0.00' }}
+                  </span>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-3);">
+                  <span class="badge badge-accent">{{ c.status|replace('_', ' ')|capitalize }}</span>
+                  <svg class="accordion-row__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </button>
+
+              <div class="accordion-row__content">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3); padding-top: var(--space-2); padding-bottom: var(--space-3);">
+                  <div>
+                    <div style="font-size: var(--text-xs); color: var(--text-secondary);">
+                      Created {{ c.created_at.strftime('%b %d, %Y') if c.created_at else 'recently' }}
+                    </div>
+                    <div style="font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px;">
+                      Protected by simulated milestone escrow. Review submitted files prior to releasing payout.
+                    </div>
+                  </div>
+                  <div>
+                    <a href="{{ url_for('contracts.contract_detail', contract_id=c._id) }}" class="btn btn-primary btn-sm">
+                      Open Contract Workspace &rarr;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p style="font-size: var(--text-xs); color: var(--text-secondary); margin: 0;">
+          No active contracts yet. When you accept an applicant proposal, contract workspaces appear here.
+        </p>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

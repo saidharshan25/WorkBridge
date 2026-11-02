@@ -1,0 +1,40 @@
+[
+  {
+    "_id": {
+      "$oid": "6a964c4704a55eb072d80324"
+    },
+    "clientId": 5,
+    "companyDescription": "",
+    "companyName": "",
+    "createdAt": {
+      "$date": "2026-09-01T03:53:43.451000"
+    },
+    "email": "client_79037928@example.com",
+    "fullName": "Test Client One",
+    "location": "",
+    "phone": "",
+    "updatedAt": {
+      "$date": "2026-09-01T03:53:43.456000"
+    },
+    "userId": 62
+  },
+  {
+    "_id": {
+      "$oid": "6a964c7904a55eb072d80328"
+    },
+    "clientId": 7,
+    "companyDescription": "",
+    "companyName": "",
+    "createdAt": {
+      "$date": "2026-09-01T03:54:33.332000"
+    },
+    "email": "client_c751133d@example.com",
+    "fullName": "Test Client One",
+    "location": "",
+    "phone": "",
+    "updatedAt": {
+      "$date": "2026-09-01T03:54:33.337000"
+    },
+    "userId": 66
+  }
+]

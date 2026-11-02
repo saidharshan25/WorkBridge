@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}Applicants for {{ job.title }} — WorkBridge{% endblock %}
+{% block meta_description %}Review candidate proposals and hire freelancers for {{ job.title }} on WorkBridge.{% endblock %}
+{% block body_class %}page-job-proposals{% endblock %}
+
+{% block content %}
+<section style="padding: var(--space-10) 0 var(--space-16); background: var(--color-bg); min-height: 80vh;">
+  <div class="container" style="max-width: 1040px;">
+
+    <!-- Navigation Breadcrumbs -->
+    <div style="margin-bottom: var(--space-6); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-2);">
+      <a href="{{ url_for('client.dashboard') }}" style="color: var(--color-text-secondary); text-decoration: none; font-size: var(--font-size-sm); display: inline-flex; align-items: center; gap: var(--space-1);">
+        ← Back to Client Dashboard
+      </a>
+
+      <div style="display: flex; gap: var(--space-2);">
+        <a href="{{ url_for('jobs.view_job', job_id=job._id) }}" class="btn btn-ghost btn-sm" target="_blank">
+          ↗ Public Post
+        </a>
+        <a href="{{ url_for('client.edit_job', job_id=job._id) }}" class="btn btn-outline btn-sm">
+          ✏️ Edit Job
+        </a>
+      </div>
+    </div>
+
+    <!-- Job Header Summary Card -->
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-6) var(--space-8); margin-bottom: var(--space-8); box-shadow: var(--shadow-sm);">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-4);">
+        <div>
+          <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2);">
+            <span style="font-size: var(--font-size-xs); font-weight: 700; color: var(--color-primary); background: var(--color-primary-light); padding: 3px 8px; border-radius: var(--radius-full); text-transform: uppercase;">
+              {{ job.category }}
+            </span>
+            {% if job.status == 'open' %}
+              <span style="background: var(--color-success-bg); color: var(--color-success); border: 1px solid var(--color-success-border); padding: 3px 10px; border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: 700;">Open</span>
+            {% else %}
+              <span style="background: var(--color-surface-3); color: var(--color-text-secondary); border: 1px solid var(--color-border); padding: 3px 10px; border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: 700;">Closed</span>
+            {% endif %}
+          </div>
+
+          <h1 style="font-size: var(--font-size-2xl); font-weight: 800; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+            {{ job.title }}
+          </h1>
+
+          <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary); display: flex; flex-wrap: wrap; gap: var(--space-4);">
+            <span>💰 Budget: <strong>{% if job.budget is defined and job.budget is not none %}${{ "%.2f"|format(job.budget) }}{% else %}Negotiable{% endif %}</strong> ({{ (job.budget_type or 'fixed')|capitalize }})</span>
+            <span>⏱️ {{ job.duration or 'Flexible duration' }}</span>
+            <span>📅 Posted {{ job.created_at.strftime('%b %d, %Y') if job.created_at else 'recently' }}</span>
+          </div>
+        </div>
+
+        <div style="text-align: right;">
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-bottom: var(--space-1);">Applicant Count</div>
+          <div style="font-size: var(--font-size-3xl); font-weight: 800; color: var(--color-primary);">{{ proposals|length }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Heading -->
+    <div style="margin-bottom: var(--space-6);">
+      <h2 style="font-size: var(--font-size-xl); font-weight: 700; color: var(--color-text-primary); margin-bottom: var(--space-1);">
+        Candidate Proposals ({{ proposals|length }})
+      </h2>
+      <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+        Review proposals, communicate directly via chat, and accept the winning proposal.
+      </p>
+    </div>
+
+    <!-- Proposals List -->
+    {% if proposals and proposals|length > 0 %}
+      <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+        {% for prop in proposals %}
+          <div style="background: var(--color-surface); border: 1px solid {% if prop.status == 'accepted' %}var(--color-success-border){% else %}var(--color-border){% endif %}; border-radius: var(--radius-xl); padding: var(--space-6) var(--space-8); box-shadow: var(--shadow-sm); {% if prop.status == 'accepted' %}border-left: 6px solid var(--color-success);{% endif %}">
+            
+            <!-- Applicant Header -->
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-4);">
+              
+              <div style="display: flex; align-items: center; gap: var(--space-4);">
+                <div style="width: 52px; height: 52px; border-radius: var(--radius-full); background: var(--color-primary-light); color: var(--color-primary); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.3rem;">
+                  {{ prop.freelancer_name[:1].upper() if prop.freelancer_name else 'F' }}
+                </div>
+                <div>
+                  <div style="font-size: var(--font-size-lg); font-weight: 700; color: var(--color-text-primary);">
+                    <a href="{{ url_for('freelancer.public_profile', user_id=prop.freelancer_id) }}" style="color: inherit; text-decoration: none;">
+                      {{ prop.freelancer_name }}
+                    </a>
+                  </div>
+                  <div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">
+                    {{ prop.freelancer_title if prop.freelancer_title else 'Freelancer' }}
+                    {% if prop.freelancer_location %} · 📍 {{ prop.freelancer_location }}{% endif %}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rate & Status -->
+              <div style="text-align: right;">
+                <div style="font-size: var(--font-size-xl); font-weight: 800; color: var(--color-text-primary); margin-bottom: var(--space-1);">
+                  {% if prop.proposed_rate is defined and prop.proposed_rate is not none %}${{ "%.2f"|format(prop.proposed_rate) }}{% else %}Fixed{% endif %}
+                  {% if prop.delivery_timeline %}
+                    <span style="font-size: var(--font-size-xs); font-weight: 500; color: var(--color-text-muted);">
+                      ({{ prop.delivery_timeline }})
+                    </span>
+                  {% endif %}
+                </div>
+
+                <div>
+                  {% if prop.status == 'pending' %}
+                    <span style="background: var(--color-warning-bg); color: var(--color-warning); border: 1px solid var(--color-warning-border); padding: 3px 10px; border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: 700;">
+                      Pending Review
+                    </span>
+                  {% elif prop.status == 'accepted' %}
+                    <span style="background: var(--color-success-bg); color: var(--color-success); border: 1px solid var(--color-success-border); padding: 3px 10px; border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: 700;">
+                      ✓ Accepted Proposal
+                    </span>
+                  {% elif prop.status == 'rejected' %}
+                    <span style="background: var(--color-error-bg); color: var(--color-error); border: 1px solid var(--color-error-border); padding: 3px 10px; border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: 700;">
+                      Declined
+                    </span>
+                  {% elif prop.status == 'withdrawn' %}
+                    <span style="background: var(--color-surface-3); color: var(--color-text-muted); border: 1px solid var(--color-border); padding: 3px 10px; border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: 700;">
+                      Withdrawn by Freelancer
+                    </span>
+                  {% endif %}
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Freelancer Skills Preview -->
+            {% if prop.freelancer_skills and prop.freelancer_skills|length > 0 %}
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-1); margin-bottom: var(--space-4);">
+                {% for s in prop.freelancer_skills[:5] %}
+                  <span class="skill-pill" style="font-size: 0.72rem; padding: 2px 8px;">{{ s }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <!-- Cover Letter Box -->
+            <div style="background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5); font-size: var(--font-size-sm); color: var(--color-text-body); line-height: 1.6; white-space: pre-line;">
+              <strong style="display: block; font-size: var(--font-size-xs); color: var(--color-text-muted); text-transform: uppercase; margin-bottom: var(--space-2);">
+                Cover Letter
+              </strong>
+              {{ prop.cover_letter }}
+            </div>
+
+            <!-- Proposal Actions Footer -->
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3);">
+              <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">
+                Submitted on {{ prop.created_at.strftime('%B %d, %Y at %I:%M %p') if prop.created_at else 'recently' }}
+              </span>
+
+              <div style="display: flex; gap: var(--space-2); align-items: center;">
+                <a href="{{ url_for('messages.chat', partner_id=prop.freelancer_id) }}" class="btn btn-outline btn-sm">
+                  💬 Message Candidate
+                </a>
+                <a href="{{ url_for('freelancer.public_profile', user_id=prop.freelancer_id) }}" class="btn btn-ghost btn-sm" target="_blank">
+                  👤 View Profile
+                </a>
+
+                {% if prop.status == 'pending' %}
+                  <!-- Hire / Accept Proposal Button -->
+                  <form method="POST" action="{{ url_for('client.accept_proposal', proposal_id=prop._id) }}" style="display: inline;" onsubmit="return confirm('Hire this candidate and create a formal contract? This will close the job posting and notify the freelancer.');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <button type="submit" class="btn btn-primary btn-sm" style="font-weight: 700;">
+                      🤝 Hire / Accept Proposal
+                    </button>
+                  </form>
+
+                  <!-- Reject Proposal Button -->
+                  <form method="POST" action="{{ url_for('client.reject_proposal', proposal_id=prop._id) }}" style="display: inline;" onsubmit="return confirm('Decline this proposal?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <button type="submit" class="btn btn-outline btn-sm" style="color: var(--color-error); border-color: var(--color-error-border);">
+                      Decline
+                    </button>
+                  </form>
+                {% endif %}
+              </div>
+            </div>
+
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <!-- Empty State -->
+      <div style="text-align: center; padding: var(--space-16) var(--space-4); background: var(--color-surface); border: 1px dashed var(--color-border); border-radius: var(--radius-xl);">
+        <div style="font-size: 3rem; margin-bottom: var(--space-2);">⏳</div>
+        <h3 style="font-size: var(--font-size-lg); font-weight: 700; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+          No proposals received yet
+        </h3>
+        <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary); max-width: 440px; margin: 0 auto var(--space-6);">
+          Your project is open and visible on the public job board. Freelancers will appear here as they submit their bids.
+        </p>
+        <a href="{{ url_for('main.explore') }}" class="btn btn-primary">
+          🔍 Invite Talent Directly
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Job — {{ job.title }} — WorkBridge{% endblock %}
+{% block meta_description %}Edit your job posting on WorkBridge.{% endblock %}
+{% block body_class %}page-edit-job{% endblock %}
+
+{% block content %}
+<section style="padding: var(--space-12) 0; background: var(--color-bg); min-height: calc(100vh - 160px);">
+  <div class="container" style="max-width: 800px;">
+
+    <!-- Back to Job -->
+    <div style="margin-bottom: var(--space-6);">
+      <a href="{{ url_for('client.view_job', job_id=job._id) }}" style="color: var(--color-text-secondary); text-decoration: none; font-size: var(--font-size-sm); display: inline-flex; align-items: center; gap: var(--space-1);">
+        ← Back to Job Details
+      </a>
+    </div>
+
+    <!-- Main Card -->
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-10); box-shadow: var(--shadow-md);">
+      
+      <div style="margin-bottom: var(--space-8); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-6);">
+        <h1 style="font-size: var(--font-size-3xl); font-weight: 800; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+          Edit Job Posting
+        </h1>
+        <p style="font-size: var(--font-size-base); color: var(--color-text-secondary);">
+          Update specifications, budget, or skills required for your project.
+        </p>
+      </div>
+
+      <form method="POST" action="{{ url_for('client.edit_job', job_id=job._id) }}" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+        <!-- Job Title -->
+        <div class="form-group" style="margin-bottom: var(--space-6);">
+          <label for="title" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+            Project Title <span style="color: var(--color-primary);">*</span>
+          </label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            class="form-control"
+            value="{{ form_data.get('title') or job.title }}"
+            required
+            style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+          />
+        </div>
+
+        <!-- Category & Experience Level -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-6);">
+          
+          <div class="form-group">
+            <label for="category" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+              Category <span style="color: var(--color-primary);">*</span>
+            </label>
+            <select
+              id="category"
+              name="category"
+              class="form-control"
+              required
+              style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+            >
+              {% set cur_cat = form_data.get('category') or job.category %}
+              {% for cat in categories %}
+                <option value="{{ cat }}" {% if cur_cat == cat %}selected{% endif %}>{{ cat }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="experience_level" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+              Experience Level
+            </label>
+            {% set cur_exp = form_data.get('experience_level') or job.experience_level %}
+            <select
+              id="experience_level"
+              name="experience_level"
+              class="form-control"
+              style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+            >
+              <option value="entry" {% if cur_exp == 'entry' %}selected{% endif %}>Entry Level</option>
+              <option value="intermediate" {% if cur_exp == 'intermediate' %}selected{% endif %}>Intermediate</option>
+              <option value="expert" {% if cur_exp == 'expert' %}selected{% endif %}>Expert / Senior</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Detailed Description -->
+        <div class="form-group" style="margin-bottom: var(--space-6);">
+          <label for="description" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+            Project Description <span style="color: var(--color-primary);">*</span>
+          </label>
+          <textarea
+            id="description"
+            name="description"
+            rows="6"
+            class="form-control"
+            required
+            style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary); resize: vertical; line-height: 1.6;"
+          >{{ form_data.get('description') or job.description }}</textarea>
+        </div>
+
+        <!-- Required Skills -->
+        <div class="form-group" style="margin-bottom: var(--space-6);">
+          <label for="required_skills" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+            Required Skills <span style="color: var(--color-primary);">*</span>
+          </label>
+          {% set cur_skills = form_data.get('required_skills') or job.required_skills|join(', ') %}
+          <input
+            type="text"
+            id="required_skills"
+            name="required_skills"
+            class="form-control"
+            value="{{ cur_skills }}"
+            required
+            style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+          />
+          <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); display: block; margin-top: var(--space-1);">
+            Separate skills with commas.
+          </span>
+        </div>
+
+        <!-- Budget & Budget Type -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-6);">
+          
+          <div class="form-group">
+            <label for="budget_type" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+              Budget Type <span style="color: var(--color-primary);">*</span>
+            </label>
+            {% set cur_btype = form_data.get('budget_type') or job.budget_type %}
+            <select
+              id="budget_type"
+              name="budget_type"
+              class="form-control"
+              required
+              style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+            >
+              <option value="fixed" {% if cur_btype == 'fixed' %}selected{% endif %}>Fixed Price ($)</option>
+              <option value="hourly" {% if cur_btype == 'hourly' %}selected{% endif %}>Hourly Rate ($/hr)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="budget" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+              Budget Amount ($ USD) <span style="color: var(--color-primary);">*</span>
+            </label>
+            <input
+              type="number"
+              step="0.01"
+              min="1"
+              id="budget"
+              name="budget"
+              class="form-control"
+              value="{{ form_data.get('budget') or job.budget }}"
+              required
+              style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+            />
+          </div>
+
+        </div>
+
+        <!-- Duration & Deadline -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-8);">
+          
+          <div class="form-group">
+            <label for="duration" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+              Estimated Project Duration
+            </label>
+            {% set cur_dur = form_data.get('duration') or job.duration %}
+            <select
+              id="duration"
+              name="duration"
+              class="form-control"
+              style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+            >
+              <option value="< 1 month" {% if cur_dur == '< 1 month' %}selected{% endif %}>Less than 1 month</option>
+              <option value="1-3 months" {% if cur_dur == '1-3 months' %}selected{% endif %}>1 to 3 months</option>
+              <option value="3-6 months" {% if cur_dur == '3-6 months' %}selected{% endif %}>3 to 6 months</option>
+              <option value="> 6 months" {% if cur_dur == '> 6 months' %}selected{% endif %}>More than 6 months</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="deadline" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+              Target Deadline (Optional)
+            </label>
+            <input
+              type="date"
+              id="deadline"
+              name="deadline"
+              class="form-control"
+              value="{{ form_data.get('deadline') or (job.deadline if job.deadline else '') }}"
+              style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+            />
+          </div>
+
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: var(--space-4); justify-content: flex-end; align-items: center; border-top: 1px solid var(--color-border); padding-top: var(--space-6);">
+          <a href="{{ url_for('client.view_job', job_id=job._id) }}" class="btn btn-outline" style="padding: 0.75rem 1.5rem;">
+            Cancel
+          </a>
+          <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem; font-weight: 700;">
+            Save Changes
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
+{% endblock %}

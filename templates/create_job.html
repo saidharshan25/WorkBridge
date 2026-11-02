@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}Post a New Job — WorkBridge{% endblock %}
+{% block meta_description %}Post a job or project on WorkBridge to receive proposals from top freelancers.{% endblock %}
+{% block body_class %}page-create-job{% endblock %}
+
+{% block content %}
+<section style="padding: var(--space-12) 0; background: var(--color-bg); min-height: calc(100vh - 160px);">
+  <div class="container" style="max-width: 800px;">
+
+    <!-- Back to Dashboard -->
+    <div style="margin-bottom: var(--space-6);">
+      <a href="{{ url_for('client.dashboard') }}" style="color: var(--color-text-secondary); text-decoration: none; font-size: var(--font-size-sm); display: inline-flex; align-items: center; gap: var(--space-1);">
+        ← Back to Dashboard
+      </a>
+    </div>
+
+    <!-- Main Card -->
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-10); box-shadow: var(--shadow-md);">
+      
+      <div style="margin-bottom: var(--space-8); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-6);">
+        <h1 style="font-size: var(--font-size-3xl); font-weight: 800; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+          Post a New Project
+        </h1>
+        <p style="font-size: var(--font-size-base); color: var(--color-text-secondary);">
+          Tell our community of verified professionals what you need built, designed, or written.
+        </p>
+      </div>
+
+      <form method="POST" action="{{ url_for('client.create_job') }}" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+        <!-- Job Title -->
+        <div class="form-group" style="margin-bottom: var(--space-6);">
+          <label for="title" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+            Project Title <span style="color: var(--color-primary);">*</span>
+          </label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            class="form-control"
+            placeholder="e.g. Full-Stack Flask Web Application with MongoDB Integration"
+            value="{{ form_data.get('title', '') }}"
+            required
+            style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+          />
+          <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); display: block; margin-top: var(--space-1);">
+            A concise, descriptive summary of the deliverable (5-150 characters).
+          </span>
+        </div>
+
+        <!-- Category & Experience Level (Two Columns) -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-6);">
+          
+          <div class="form-group">
+            <label for="category" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+              Category <span style="color: var(--color-primary);">*</span>
+            </label>
+            <select
+              id="category"
+              name="category"
+              class="form-control"
+              required
+              style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+            >
+              <option value="">Select a category...</option>
+              {% for cat in categories %}
+                <option value="{{ cat }}" {% if form_data.get('category') == cat %}selected{% endif %}>{{ cat }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="experience_level" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+              Experience Level
+            </label>
+            <select
+              id="experience_level"
+              name="experience_level"
+              class="form-control"
+              style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+            >
+              <option value="entry" {% if form_data.get('experience_level') == 'entry' %}selected{% endif %}>Entry Level</option>
+              <option value="intermediate" {% if not form_data.get('experience_level') or form_data.get('experience_level') == 'intermediate' %}selected{% endif %}>Intermediate</option>
+              <option value="expert" {% if form_data.get('experience_level') == 'expert' %}selected{% endif %}>Expert / Senior</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Detailed Description -->
+        <div class="form-group" style="margin-bottom: var(--space-6);">
+          <label for="description" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+            Project Description <span style="color: var(--color-primary);">*</span>
+          </label>
+          <textarea
+            id="description"
+            name="description"
+            rows="6"
+            class="form-control"
+            placeholder="Describe your project goals, scope of work, technical requirements, deliverables, and any relevant milestones..."
+            required
+            style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary); resize: vertical; line-height: 1.6;"
+          >{{ form_data.get('description', '') }}</textarea>
+          <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); display: block; margin-top: var(--space-1);">
+            Minimum 20 characters. Include clear requirements for the best proposals.
+          </span>
+        </div>
+
+        <!-- Required Skills -->
+        <div class="form-group" style="margin-bottom: var(--space-6);">
+          <label for="required_skills" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+            Required Skills <span style="color: var(--color-primary);">*</span>
+          </label>
+          <input
+            type="text"
+            id="required_skills"
+            name="required_skills"
+            class="form-control"
+            placeholder="e.g. Python, Flask, MongoDB, JavaScript, CSS (comma-separated)"
+            value="{{ form_data.get('required_skills', '') }}"
+            required
+            style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+          />
+          <span style="font-size: var(--font-size-xs); color: var(--color-text-muted); display: block; margin-top: var(--space-1);">
+            Separate skills with commas. These match freelancer skill tags in search.
+          </span>
+        </div>
+
+        <!-- Budget & Budget Type (Two Columns) -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-6);">
+          
+          <div class="form-group">
+            <label for="budget_type" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+              Budget Type <span style="color: var(--color-primary);">*</span>
+            </label>
+            <select
+              id="budget_type"
+              name="budget_type"
+              class="form-control"
+              required
+              style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+            >
+              <option value="fixed" {% if not form_data.get('budget_type') or form_data.get('budget_type') == 'fixed' %}selected{% endif %}>Fixed Price ($)</option>
+              <option value="hourly" {% if form_data.get('budget_type') == 'hourly' %}selected{% endif %}>Hourly Rate ($/hr)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="budget" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+              Budget Amount ($ USD) <span style="color: var(--color-primary);">*</span>
+            </label>
+            <input
+              type="number"
+              step="0.01"
+              min="1"
+              id="budget"
+              name="budget"
+              class="form-control"
+              placeholder="e.g. 500"
+              value="{{ form_data.get('budget', '') }}"
+              required
+              style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+            />
+          </div>
+
+        </div>
+
+        <!-- Duration & Optional Deadline (Two Columns) -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-8);">
+          
+          <div class="form-group">
+            <label for="duration" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+              Estimated Project Duration
+            </label>
+            <select
+              id="duration"
+              name="duration"
+              class="form-control"
+              style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+            >
+              <option value="< 1 month" {% if form_data.get('duration') == '< 1 month' %}selected{% endif %}>Less than 1 month</option>
+              <option value="1-3 months" {% if not form_data.get('duration') or form_data.get('duration') == '1-3 months' %}selected{% endif %}>1 to 3 months</option>
+              <option value="3-6 months" {% if form_data.get('duration') == '3-6 months' %}selected{% endif %}>3 to 6 months</option>
+              <option value="> 6 months" {% if form_data.get('duration') == '> 6 months' %}selected{% endif %}>More than 6 months</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="deadline" style="display: block; font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+              Target Deadline (Optional)
+            </label>
+            <input
+              type="date"
+              id="deadline"
+              name="deadline"
+              class="form-control"
+              value="{{ form_data.get('deadline', '') }}"
+              style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-base); background: var(--color-surface); color: var(--color-text-primary);"
+            />
+          </div>
+
+        </div>
+
+        <!-- Buttons -->
+        <div style="display: flex; gap: var(--space-4); justify-content: flex-end; align-items: center; border-top: 1px solid var(--color-border); padding-top: var(--space-6);">
+          <a href="{{ url_for('client.dashboard') }}" class="btn btn-outline" style="padding: 0.75rem 1.5rem;">
+            Cancel
+          </a>
+          <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem; font-weight: 700;">
+            Publish Job Posting →
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
+{% endblock %}

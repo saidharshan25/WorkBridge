@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+
+{% block title %}Simulated Escrow &amp; Payments — {{ contract.title }} — WorkBridge{% endblock %}
+{% block meta_description %}Protected milestone escrow workspace and simulated payment tracking for contract {{ contract.title }}.{% endblock %}
+{% block body_class %}page-payments{% endblock %}
+
+{% block content %}
+<section style="padding: var(--space-10) 0 var(--space-16); background: var(--bg); min-height: 80vh;">
+  <div class="container" style="max-width: 960px;">
+
+    <!-- Simulation Notice Banner (Lucide Shield SVG, zero emojis) -->
+    <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--bg-inset); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: var(--space-6);" role="alert">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--accent); flex-shrink: 0;">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <div style="font-size: var(--text-xs); color: var(--text-secondary); line-height: var(--leading-normal);">
+        <strong style="color: var(--text-primary);">WorkBridge Escrow Simulation:</strong> {{ simulated_notice }}
+      </div>
+    </div>
+
+    <!-- Header Actions -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-6); flex-wrap: wrap; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--border);">
+      <div>
+        <div style="font-size: var(--text-xs); margin-bottom: 4px;">
+          <a href="{{ url_for('contracts.view_contract', contract_id=contract._id) }}" style="color: var(--accent); text-decoration: none; font-weight: 600;">
+            &larr; Back to Contract
+          </a>
+        </div>
+        <h1 style="font-family: var(--font-serif); font-size: var(--text-2xl); font-weight: 700; color: var(--text-primary); margin: 0 0 2px 0;">
+          Escrow &amp; Payment Workspace
+        </h1>
+        <p style="font-size: var(--text-xs); color: var(--text-secondary); margin: 0;">
+          Contract: <strong style="color: var(--text-primary);">{{ contract.title }}</strong>
+        </p>
+      </div>
+
+      <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+        <a href="{{ url_for('payments.contract_invoice', contract_id=contract._id) }}" class="btn btn-outline btn-sm" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+          </svg>
+          Simulated Invoice
+        </a>
+        {% if payment.status == 'released' %}
+          <a href="{{ url_for('payments.payment_receipt', payment_id=payment._id) }}" class="btn btn-outline btn-sm" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="10" y2="8"/><line x1="6" y1="12" x2="14" y2="12"/>
+            </svg>
+            Receipt
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Toggle Controls: Segmented (Escrow / Payments / Invoices) + Date Range Chips -->
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); margin-bottom: var(--space-6); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4);">
+      
+      <!-- Segmented View Toggle: Escrow / Payments / Invoices -->
+      <div class="segmented segmented--sm" data-toggle-group="escrow-tabs" role="tablist" aria-label="Escrow navigation">
+        <button
+          type="button"
+          class="segmented__btn is-active"
+          data-target="pane-escrow"
+          role="tab"
+          aria-selected="true"
+          onclick="
+            document.getElementById('pane-escrow').classList.remove('is-hidden');
+            document.getElementById('pane-payments').classList.add('is-hidden');
+            document.getElementById('pane-invoices').classList.add('is-hidden');
+          "
+        >
+          Escrow Overview
+        </button>
+        <button
+          type="button"
+          class="segmented__btn"
+          data-target="pane-payments"
+          role="tab"
+          aria-selected="false"
+          onclick="
+            document.getElementById('pane-escrow').classList.add('is-hidden');
+            document.getElementById('pane-payments').classList.remove('is-hidden');
+            document.getElementById('pane-invoices').classList.add('is-hidden');
+          "
+        >
+          Audit History
+        </button>
+        <button
+          type="button"
+          class="segmented__btn"
+          data-target="pane-invoices"
+          role="tab"
+          aria-selected="false"
+          onclick="
+            document.getElementById('pane-escrow').classList.add('is-hidden');
+            document.getElementById('pane-payments').classList.add('is-hidden');
+            document.getElementById('pane-invoices').classList.remove('is-hidden');
+          "
+        >
+          Invoices
+        </button>
+      </div>
+
+      <!-- Date Range Filter Chips -->
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: var(--text-xs); color: var(--text-muted); font-weight: 600;">Timeframe:</span>
+        <div class="chip-toggle-group" data-chip-group="date-range" role="group" aria-label="Select date range">
+          <button type="button" class="chip-toggle is-active" data-chip-group="date-range" data-chip-value="30" role="button" aria-pressed="true" style="min-height: 28px; padding: 2px 10px; font-size: 0.72rem;">
+            30 Days
+          </button>
+          <button type="button" class="chip-toggle" data-chip-group="date-range" data-chip-value="90" role="button" aria-pressed="false" style="min-height: 28px; padding: 2px 10px; font-size: 0.72rem;">
+            90 Days
+          </button>
+          <button type="button" class="chip-toggle" data-chip-group="date-range" data-chip-value="365" role="button" aria-pressed="false" style="min-height: 28px; padding: 2px 10px; font-size: 0.72rem;">
+            Full Year
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB PANE 1: ESCROW OVERVIEW -->
+    <div id="pane-escrow" class="wb-toggle-pane">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-6);">
+        
+        <!-- Status & Balances Card -->
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-subtle);">
+          <h2 style="font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 700; color: var(--text-primary); margin: 0 0 var(--space-4) 0;">
+            Deposit Summary
+          </h2>
+          
+          <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: var(--space-4);">
+            <span style="font-size: var(--text-base); color: var(--text-secondary);">$</span>
+            <span style="font-size: var(--text-3xl); font-weight: 800; color: var(--text-primary); letter-spacing: var(--tracking-tight);">
+              {{ "%.2f"|format(payment.amount) }}
+            </span>
+            <span style="font-size: var(--text-xs); color: var(--text-muted); font-weight: 600;">{{ payment.currency }}</span>
+          </div>
+
+          <div style="margin-bottom: var(--space-5);">
+            {% if payment.status == 'pending' %}
+              <span class="badge" style="background: var(--bg-inset); color: var(--secondary); border: 1px solid var(--secondary); font-size: var(--text-xs);">
+                Pending Client Funding
+              </span>
+            {% elif payment.status == 'funded' %}
+              <span class="badge badge-accent" style="font-size: var(--text-xs);">
+                Funded in Escrow Protection
+              </span>
+            {% elif payment.status == 'released' %}
+              <span class="badge" style="background: var(--accent-subtle); color: var(--accent); border: 1px solid var(--accent); font-size: var(--text-xs);">
+                Payout Released to Freelancer
+              </span>
+            {% elif payment.status == 'refunded' %}
+              <span class="badge" style="font-size: var(--text-xs);">
+                Refund Issued
+              </span>
+            {% else %}
+              <span class="badge" style="font-size: var(--text-xs);">{{ payment.status|capitalize }}</span>
+            {% endif %}
+          </div>
+
+          <!-- Metadata List -->
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: var(--text-xs); border-top: 1px solid var(--border-subtle); padding-top: var(--space-4); margin-bottom: var(--space-6);">
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-secondary);">Payment Ref:</span>
+              <span style="font-family: monospace; font-weight: 600; color: var(--text-primary);">{{ payment.payment_reference }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-secondary);">Client:</span>
+              <span style="color: var(--text-primary); font-weight: 600;">{{ contract.client_name }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-secondary);">Freelancer:</span>
+              <span style="color: var(--text-primary); font-weight: 600;">{{ contract.freelancer_name }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-secondary);">Contract Status:</span>
+              <span style="color: var(--text-primary); font-weight: 600;">{{ contract.status|replace('_', ' ')|capitalize }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-secondary);">Created:</span>
+              <span style="color: var(--text-primary);">{{ payment.created_at.strftime('%b %d, %Y') if payment.created_at and payment.created_at.strftime else payment.created_at }}</span>
+            </div>
+            {% if payment.funded_at %}
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-secondary);">Funded At:</span>
+                <span style="color: var(--text-primary);">{{ payment.funded_at.strftime('%b %d, %Y %H:%M') if payment.funded_at and payment.funded_at.strftime else payment.funded_at }}</span>
+              </div>
+            {% endif %}
+            {% if payment.released_at %}
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-secondary);">Released At:</span>
+                <span style="color: var(--text-primary);">{{ payment.released_at.strftime('%b %d, %Y %H:%M') if payment.released_at and payment.released_at.strftime else payment.released_at }}</span>
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Actions Box -->
+          <div style="border-top: 1px solid var(--border); padding-top: var(--space-4);">
+            {% if is_client %}
+              {% if payment.status == 'pending' %}
+                <form action="{{ url_for('payments.fund_escrow', contract_id=contract._id) }}" method="POST">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button type="submit" class="btn btn-primary" style="width: 100%; text-align: center;" id="btn-fund-escrow">
+                    Fund Simulated Escrow (${{ "%.2f"|format(payment.amount) }})
+                  </button>
+                </form>
+                <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; text-align: center;">
+                  Deposits funds into protected escrow before project milestone kickoff.
+                </p>
+
+              {% elif payment.status == 'funded' %}
+                {% if contract.status == 'completed' %}
+                  <form action="{{ url_for('payments.release_payment', contract_id=contract._id) }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <button type="submit" class="btn btn-primary" style="width: 100%; text-align: center;" id="btn-release-payment">
+                      Release Payment to Freelancer
+                    </button>
+                  </form>
+                  <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; text-align: center;">
+                    Deliverables approved. Disburse milestone funds to freelancer balance.
+                  </p>
+                {% else %}
+                  <button type="button" class="btn btn-outline" style="width: 100%; text-align: center;" disabled>
+                    Release Locked (Awaiting Contract Completion)
+                  </button>
+                  <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; text-align: center;">
+                    Release unlocks when contract is marked as <strong>Completed</strong>. Current status: {{ contract.status|replace('_', ' ') }}.
+                  </p>
+                {% endif %}
+
+                {% if contract.status == 'cancelled' %}
+                  <form action="{{ url_for('payments.refund_payment', contract_id=contract._id) }}" method="POST" style="margin-top: 10px;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <button type="submit" class="btn btn-outline" style="width: 100%; text-align: center;" id="btn-refund-payment">
+                      Claim Simulated Refund
+                    </button>
+                  </form>
+                {% endif %}
+
+              {% elif payment.status == 'released' %}
+                <div class="badge badge-accent" style="width: 100%; text-align: center; padding: 8px;">
+                  Payout successfully disbursed to freelancer
+                </div>
+
+              {% elif payment.status == 'refunded' %}
+                <div class="badge" style="width: 100%; text-align: center; padding: 8px;">
+                  Escrow deposit refunded to client account
+                </div>
+              {% endif %}
+
+            {% else %}
+              <!-- Freelancer view -->
+              {% if payment.status == 'pending' %}
+                <div style="font-size: var(--text-xs); color: var(--text-secondary); text-align: center;">
+                  Awaiting client escrow deposit before starting active deliverables.
+                </div>
+              {% elif payment.status == 'funded' %}
+                <div style="font-size: var(--text-xs); color: var(--text-secondary); text-align: center;">
+                  ${{ "%.2f"|format(payment.amount) }} USD is safely locked in escrow. Disbursed upon contract approval.
+                </div>
+              {% elif payment.status == 'released' %}
+                <div class="badge badge-accent" style="width: 100%; text-align: center; padding: 8px;">
+                  ${{ "%.2f"|format(payment.amount) }} USD released to your account balance
+                </div>
+              {% elif payment.status == 'refunded' %}
+                <div style="font-size: var(--text-xs); color: var(--text-secondary); text-align: center;">
+                  Contract cancelled and funds refunded.
+                </div>
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Audit Trail Card (Right column) -->
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-subtle);">
+          <h2 style="font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 700; color: var(--text-primary); margin: 0 0 4px 0;">
+            Audit History
+          </h2>
+          <p style="font-size: var(--text-xs); color: var(--text-secondary); margin: 0 0 var(--space-4) 0;">
+            Cryptographically logged transaction states
+          </p>
+
+          {% if payment.audit_trail %}
+            <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+              {% for item in payment.audit_trail|reverse %}
+                <div style="padding: var(--space-3) var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg);">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+                    <span style="font-weight: 600; font-size: var(--text-xs); color: var(--text-primary);">
+                      {{ item.action|replace('_', ' ')|capitalize }}
+                    </span>
+                    <span style="font-size: 0.7rem; color: var(--text-muted);">
+                      {{ item.timestamp.strftime('%b %d, %H:%M') if item.timestamp and item.timestamp.strftime else item.timestamp }}
+                    </span>
+                  </div>
+                  <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0;">
+                    {{ item.note }}
+                  </p>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p style="font-size: var(--text-xs); color: var(--text-muted); margin: 0;">
+              No payment transactions recorded yet.
+            </p>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB PANE 2: AUDIT TRAIL ONLY (Cross-fade) -->
+    <div id="pane-payments" class="wb-toggle-pane is-hidden">
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-subtle);">
+        <h2 style="font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 700; color: var(--text-primary); margin: 0 0 var(--space-4) 0;">
+          All Financial State Changes
+        </h2>
+        {% if payment.audit_trail %}
+          <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+            {% for item in payment.audit_trail|reverse %}
+              <div style="padding: var(--space-3) var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+                  <span style="font-weight: 600; font-size: var(--text-xs); color: var(--text-primary);">
+                    {{ item.action|replace('_', ' ')|capitalize }}
+                  </span>
+                  <span style="font-size: 0.72rem; color: var(--text-muted);">
+                    {{ item.timestamp.strftime('%b %d, %Y %H:%M') if item.timestamp and item.timestamp.strftime else item.timestamp }}
+                  </span>
+                </div>
+                <p style="font-size: var(--text-xs); color: var(--text-secondary); margin: 0;">
+                  {{ item.note }}
+                </p>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p style="font-size: var(--text-xs); color: var(--text-muted); margin: 0;">
+            No transactions recorded.
+          </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- TAB PANE 3: INVOICES (Cross-fade) -->
+    <div id="pane-invoices" class="wb-toggle-pane is-hidden">
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-subtle);">
+        <h2 style="font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 700; color: var(--text-primary); margin: 0 0 4px 0;">
+          Generated Invoices &amp; Receipts
+        </h2>
+        <p style="font-size: var(--text-xs); color: var(--text-secondary); margin: 0 0 var(--space-5) 0;">
+          View or download printable PDF-ready simulated invoices
+        </p>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-4) var(--space-5); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg); flex-wrap: wrap; gap: var(--space-3);">
+          <div>
+            <div style="font-weight: 600; font-size: var(--text-sm); color: var(--text-primary);">
+              Invoice #INV-{{ payment.payment_reference }}
+            </div>
+            <div style="font-size: var(--text-xs); color: var(--text-secondary);">
+              Amount: ${{ "%.2f"|format(payment.amount) }} {{ payment.currency }} &middot; Status: {{ payment.status|capitalize }}
+            </div>
+          </div>
+          <div>
+            <a href="{{ url_for('payments.contract_invoice', contract_id=contract._id) }}" class="btn btn-primary btn-sm" target="_blank">
+              View Invoice &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

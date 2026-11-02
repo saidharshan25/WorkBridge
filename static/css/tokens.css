@@ -1,0 +1,229 @@
+/* ==========================================================================
+   WorkBridge — Design Tokens (tokens.css)
+   Direction: Confident Editorial Marketplace (Linear + Read.cv + Contra)
+   Palette: Warm Paper (#F6F3EE) / Deep Ink (#101311) / Forest Green (#1F6B4F)
+   Flat colors, 1px subtle borders, zero blur blobs, zero gradient text.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. COLOR SYSTEM — LIGHT MODE (Default)
+     Warm off-white paper canvas with deep ink typography and forest accent.
+     ------------------------------------------------------------------------ */
+  --bg:               #F6F3EE; /* Warm paper canvas */
+  --bg-subtle:        #EFECE6; /* Slightly deeper paper for bands / tabs */
+  --bg-inset:         #E8E4DC; /* Inputs, nested containers */
+  --surface:          #FFFFFF; /* Pure card surface */
+  --surface-raised:   #FCFAF7; /* Elevated card / hover state */
+
+  --text-primary:     #101311; /* Deep charcoal ink */
+  --text-secondary:   #545C56; /* Readable editorial body text */
+  --text-muted:       #7F8781; /* Micro-copy, metadata, labels */
+  --text-inverse:     #F6F3EE; /* Text on dark/accent surfaces */
+
+  --border:           #E1DCD3; /* 1px crisp structural border */
+  --border-subtle:    #ECE7DF; /* Hairline dividers */
+  --border-strong:    #C8C1B5; /* Active / focused borders */
+
+  /* Strong Accent — Deep Forest Green (used purposefully) */
+  --accent:           #1F6B4F;
+  --accent-hover:     #17523C;
+  --accent-active:    #12402F;
+  --accent-subtle:    #E9F2ED; /* Tint for active chips / soft badges */
+  --accent-border:    #C2DC CE;
+  --accent-text:      #FFFFFF;
+
+  /* Secondary Warm Tone — Terracotta / Burnt Ochre (micro-accents) */
+  --warm-accent:      #C85A32;
+  --warm-subtle:      #FAEDE8;
+
+  /* Semantic Feedback */
+  --color-success:        #1F6B4F;
+  --color-success-bg:     #EDF6F1;
+  --color-success-border: #C8E3D4;
+
+  --color-warning:        #B86D1E;
+  --color-warning-bg:     #FAF2E8;
+  --color-warning-border: #EED4B6;
+
+  --color-error:          #B83A28;
+  --color-error-bg:       #FAECE9;
+  --color-error-border:   #EEC3BC;
+
+  --color-info:           #2B5E7D;
+  --color-info-bg:        #EBF2F7;
+  --color-info-border:    #BFD6E6;
+
+  /* ------------------------------------------------------------------------
+     2. TYPOGRAPHY SYSTEM
+     Display: Fraunces (characterful editorial serif)
+     Body / UI: Inter (crisp geometric sans)
+     Mono: System Monospace
+     Scale: 12 / 14 / 16 / 20 / 28 / 44 / 72px
+     ------------------------------------------------------------------------ */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  --text-xs:      0.75rem;    /* 12px */
+  --text-sm:      0.875rem;   /* 14px */
+  --text-base:    1rem;       /* 16px */
+  --text-md:      1.25rem;    /* 20px */
+  --text-lg:      1.75rem;    /* 28px */
+  --text-xl:      2.75rem;    /* 44px */
+  --text-display: 4.5rem;     /* 72px */
+
+  --leading-tight:   1.08;
+  --leading-snug:    1.25;
+  --leading-normal:  1.55;
+  --leading-relaxed: 1.7;
+
+  --tracking-tighter: -0.035em;
+  --tracking-tight:   -0.02em;
+  --tracking-normal:   0em;
+  --tracking-wide:     0.04em;
+  --tracking-caps:     0.06em;
+
+  /* ------------------------------------------------------------------------
+     3. SPACING SYSTEM (8px baseline scale)
+     ------------------------------------------------------------------------ */
+  --space-0-5: 4px;
+  --space-1:   8px;
+  --space-1-5: 12px;
+  --space-2:   16px;
+  --space-3:   24px;
+  --space-4:   32px;
+  --space-5:   40px;
+  --space-6:   48px;
+  --space-8:   64px;
+  --space-10:  80px;
+  --space-12:  96px;
+  --space-16:  128px;
+
+  /* ------------------------------------------------------------------------
+     4. RADIUS SCALE (Clean, consistent 6/10/16px)
+     ------------------------------------------------------------------------ */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-full: 9999px;
+
+  /* ------------------------------------------------------------------------
+     5. SHADOWS & ELEVATION
+     One soft, low-opacity elevation only used on hover/menus. No glowing halos.
+     ------------------------------------------------------------------------ */
+  --shadow-subtle: 0 1px 2px rgba(16, 19, 17, 0.04);
+  --shadow-card:   0 1px 3px rgba(16, 19, 17, 0.05);
+  --shadow-hover:  0 4px 16px rgba(16, 19, 17, 0.08);
+  --shadow-menu:   0 8px 24px rgba(16, 19, 17, 0.12);
+
+  /* Transitions */
+  --transition-fast: 150ms ease-out;
+  --transition-base: 220ms ease-out;
+
+  /* Layout */
+  --container-max: 1200px;
+  --navbar-height: 72px;
+
+  /* ------------------------------------------------------------------------
+     6. BACKWARD COMPATIBILITY ALIASES
+     Ensures existing dashboard and app pages render properly with new tokens
+     ------------------------------------------------------------------------ */
+  --color-primary:        var(--accent);
+  --color-primary-dark:   var(--accent-hover);
+  --color-primary-light:  var(--accent-subtle);
+  --color-primary-border: var(--accent-border);
+  --color-secondary:      #2A332D;
+  --color-secondary-dark: #1A201C;
+  --color-bg:             var(--bg);
+  --color-bg-secondary:   var(--bg-subtle);
+  --color-surface:        var(--surface);
+  --color-surface-2:      var(--surface-raised);
+  --color-surface-3:      var(--bg-inset);
+  --color-border:         var(--border);
+  --color-border-hover:   var(--border-strong);
+  --color-border-accent:  var(--accent);
+  --color-text-primary:   var(--text-primary);
+  --color-text-body:      var(--text-secondary);
+  --color-text-secondary: var(--text-muted);
+  --color-text-nav:       var(--text-primary);
+  --color-text-muted:     var(--text-muted);
+  --color-text-tag:       var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   DARK THEME (Applied via [data-theme="dark"] on <html>)
+   Deep ink canvas, off-white editorial text, luminous forest green accent.
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --bg:               #101311; /* Deep charcoal ink */
+  --bg-subtle:        #161A17; /* Inset paper band */
+  --bg-inset:         #1C221E; /* Inputs, nested cards */
+  --surface:          #1A201D; /* Card background */
+  --surface-raised:   #212824; /* Hover surface */
+
+  --text-primary:     #F4F1EA; /* Warm off-white newsprint */
+  --text-secondary:   #A2ABA4; /* Readable secondary body */
+  --text-muted:       #6E7770; /* Metadata, microcopy */
+  --text-inverse:     #101311; /* Text on light surfaces */
+
+  --border:           #28312B; /* 1px crisp dark border */
+  --border-subtle:    #1F2621;
+  --border-strong:    #3E4B43;
+
+  /* Accent in Dark Mode — slightly more luminous for contrast */
+  --accent:           #278A65;
+  --accent-hover:     #31A67B;
+  --accent-active:    #3AC18F;
+  --accent-subtle:    rgba(39, 138, 101, 0.16);
+  --accent-border:    rgba(39, 138, 101, 0.35);
+  --accent-text:      #FFFFFF;
+
+  --warm-accent:      #E06940;
+  --warm-subtle:      rgba(224, 105, 64, 0.16);
+
+  /* Semantic Feedback */
+  --color-success:        #2CA376;
+  --color-success-bg:     rgba(44, 163, 118, 0.14);
+  --color-success-border: rgba(44, 163, 118, 0.3);
+
+  --color-warning:        #D68529;
+  --color-warning-bg:     rgba(214, 133, 41, 0.14);
+  --color-warning-border: rgba(214, 133, 41, 0.3);
+
+  --color-error:          #D44A36;
+  --color-error-bg:       rgba(212, 74, 54, 0.14);
+  --color-error-border:   rgba(212, 74, 54, 0.3);
+
+  --color-info:           #3E7BA3;
+  --color-info-bg:        rgba(62, 123, 163, 0.14);
+  --color-info-border:    rgba(62, 123, 163, 0.3);
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-card:   0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-hover:  0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-menu:   0 8px 24px rgba(0, 0, 0, 0.5);
+
+  /* Backward Compatibility in Dark Mode */
+  --color-primary:        var(--accent);
+  --color-primary-dark:   var(--accent-hover);
+  --color-primary-light:  var(--accent-subtle);
+  --color-primary-border: var(--accent-border);
+  --color-secondary:      #D2DDD5;
+  --color-secondary-dark: #FFFFFF;
+  --color-bg:             var(--bg);
+  --color-bg-secondary:   var(--bg-subtle);
+  --color-surface:        var(--surface);
+  --color-surface-2:      var(--surface-raised);
+  --color-surface-3:      var(--bg-inset);
+  --color-border:         var(--border);
+  --color-border-hover:   var(--border-strong);
+  --color-border-accent:  var(--accent);
+  --color-text-primary:   var(--text-primary);
+  --color-text-body:      var(--text-secondary);
+  --color-text-secondary: var(--text-muted);
+  --color-text-nav:       var(--text-primary);
+  --color-text-muted:     var(--text-muted);
+  --color-text-tag:       var(--accent);
+}

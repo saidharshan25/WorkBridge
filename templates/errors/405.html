@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}405 — Method Not Allowed · WorkBridge{% endblock %}
+{% block body_class %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-section" aria-label="405 Method Not Allowed">
+  <div class="container">
+    <div class="error-content">
+      <div class="error-code" aria-hidden="true">405</div>
+      <h1 class="error-title">Method Not Allowed</h1>
+      <p class="error-desc">
+        The HTTP method used is not supported for this URL.
+      </p>
+      <div class="error-actions">
+        <a href="{{ url_for('main.home') }}" class="btn btn-primary" id="error-405-home-btn">Go to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

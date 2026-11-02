@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile — WorkBridge{% endblock %}
+{% block meta_description %}Update your WorkBridge freelancer profile, skills, experience, and rates.{% endblock %}
+{% block body_class %}page-profile-edit{% endblock %}
+
+{% block content %}
+<section class="profile-section" aria-label="Edit Profile">
+  <div class="container profile-container">
+
+    <!-- Header & Navigation -->
+    <div class="profile-nav-back">
+      <a href="{{ url_for('freelancer.my_profile') }}" class="back-link">
+        ← Back to My Profile
+      </a>
+    </div>
+
+    <div class="page-header" style="text-align: left; margin-bottom: var(--space-6);">
+      <div class="page-header-label">Profile Settings</div>
+      <h1 class="page-title">Edit Freelancer <span class="gradient-text">Profile</span></h1>
+      <p class="page-subtitle">Update your professional details, rates, services, and showcase your best skills.</p>
+    </div>
+
+    <div class="edit-profile-layout">
+
+      <!-- Edit Form Card -->
+      <div class="profile-card edit-card-main">
+        <form
+          method="POST"
+          action="{{ url_for('freelancer.edit_profile') }}"
+          enctype="multipart/form-data"
+          class="auth-form"
+          id="edit-profile-form"
+        >
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="full_name" class="form-label">Full Name <span class="form-required">*</span></label>
+            <input
+              type="text"
+              id="full_name"
+              name="full_name"
+              class="form-input"
+              value="{{ form_data.full_name }}"
+              placeholder="e.g. Sai Dharshan"
+              required
+              maxlength="100"
+            />
+          </div>
+
+          <!-- Professional Title -->
+          <div class="form-group">
+            <label for="professional_title" class="form-label">Professional Title</label>
+            <input
+              type="text"
+              id="professional_title"
+              name="professional_title"
+              class="form-input"
+              value="{{ form_data.professional_title }}"
+              placeholder="e.g. 3D Motion Designer, Python Backend Engineer..."
+              maxlength="100"
+            />
+          </div>
+
+          <!-- Profile Image Upload -->
+          <div class="form-group">
+            <label for="profile_image" class="form-label">Profile Image</label>
+            <div class="avatar-upload-row">
+              {% if form_data.profile_image %}
+                <img
+                  src="{{ url_for('static', filename='uploads/avatars/' + form_data.profile_image) }}"
+                  alt="Current Avatar"
+                  class="avatar-preview-thumb"
+                  id="avatar-preview"
+                />
+              {% else %}
+                <div class="avatar-preview-initial" id="avatar-preview">
+                  {{ form_data.full_name[:1].upper() if form_data.full_name else 'F' }}
+                </div>
+              {% endif %}
+              <div class="avatar-upload-input-wrap">
+                <input
+                  type="file"
+                  id="profile_image"
+                  name="profile_image"
+                  class="form-input form-input-file"
+                  accept="image/png, image/jpeg, image/jpg, image/webp"
+                  onchange="previewImage(event)"
+                />
+                <span class="form-hint">Accepted formats: JPG, PNG, WEBP. Max 5MB.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hourly Rate & Location (2 columns) -->
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="hourly_rate" class="form-label">Hourly Rate ($ / hr)</label>
+              <input
+                type="number"
+                id="hourly_rate"
+                name="hourly_rate"
+                class="form-input"
+                value="{{ form_data.hourly_rate }}"
+                placeholder="e.g. 85"
+                min="0"
+                step="any"
+              />
+            </div>
+            <div class="form-group">
+              <label for="location" class="form-label">Location</label>
+              <input
+                type="text"
+                id="location"
+                name="location"
+                class="form-input"
+                value="{{ form_data.location }}"
+                placeholder="e.g. Chennai, India or Remote"
+                maxlength="100"
+              />
+            </div>
+          </div>
+
+          <!-- Bio -->
+          <div class="form-group">
+            <label for="bio" class="form-label">Bio / About</label>
+            <textarea
+              id="bio"
+              name="bio"
+              class="form-input form-textarea"
+              rows="4"
+              placeholder="Tell clients about your experience, your passion, and what makes your work stand out..."
+              maxlength="1000"
+            >{{ form_data.bio }}</textarea>
+          </div>
+
+          <!-- Experience -->
+          <div class="form-group">
+            <label for="experience" class="form-label">Professional Experience</label>
+            <textarea
+              id="experience"
+              name="experience"
+              class="form-input form-textarea"
+              rows="3"
+              placeholder="Describe your previous work experience, clients you've collaborated with, or years in the industry..."
+              maxlength="1000"
+            >{{ form_data.experience }}</textarea>
+          </div>
+
+          <!-- Services Offered -->
+          <div class="form-group">
+            <label for="services" class="form-label">Services Offered</label>
+            <textarea
+              id="services"
+              name="services"
+              class="form-input form-textarea"
+              rows="3"
+              placeholder="e.g. 3D Character Animation, Product Renders, Blender Simulations, Motion Graphics..."
+              maxlength="500"
+            >{{ form_data.services }}</textarea>
+          </div>
+
+          <!-- Portfolio / Links (3 columns) -->
+          <div class="form-group">
+            <label class="form-label">External Links</label>
+            <div class="form-grid-3">
+              <div>
+                <input
+                  type="url"
+                  name="portfolio_website"
+                  class="form-input"
+                  value="{{ form_data.portfolio_website }}"
+                  placeholder="Portfolio Website URL"
+                />
+              </div>
+              <div>
+                <input
+                  type="url"
+                  name="github_url"
+                  class="form-input"
+                  value="{{ form_data.github_url }}"
+                  placeholder="GitHub URL"
+                />
+              </div>
+              <div>
+                <input
+                  type="url"
+                  name="linkedin_url"
+                  class="form-input"
+                  value="{{ form_data.linkedin_url }}"
+                  placeholder="LinkedIn URL"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="edit-actions-bar">
+            <button type="submit" class="btn btn-primary btn-lg" id="save-profile-btn">
+              Save Profile Changes
+            </button>
+            <a href="{{ url_for('freelancer.my_profile') }}" class="btn btn-outline btn-lg">
+              Cancel
+            </a>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Sidebar: Skills Management Widget -->
+      <aside class="edit-sidebar">
+        
+        <!-- Skills Box -->
+        <div class="profile-card edit-card-skills">
+          <h3 class="edit-sidebar-title">Skills Management</h3>
+          <p class="edit-sidebar-desc">
+            Add skills so clients can discover you in search results.
+          </p>
+
+          {% if skills and skills|length > 0 %}
+            <div class="skills-manage-list" style="margin-bottom: var(--space-4);">
+              {% for skill in skills %}
+                <div class="skill-manage-pill">
+                  <span>{{ skill }}</span>
+                  <form method="POST" action="{{ url_for('freelancer.remove_skill') }}" class="inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                    <input type="hidden" name="skill" value="{{ skill }}" />
+                    <button type="submit" class="skill-remove-btn" title="Remove {{ skill }}">×</button>
+                  </form>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="empty-text" style="margin-bottom: var(--space-4);">No skills added yet.</p>
+          {% endif %}
+
+          <form method="POST" action="{{ url_for('freelancer.add_skill') }}" class="add-skill-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <input
+              type="text"
+              name="skill"
+              class="form-input form-input-sm"
+              placeholder="Add skill (e.g. Python)..."
+              maxlength="50"
+              required
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary btn-sm">
+              Add
+            </button>
+          </form>
+        </div>
+
+        <!-- Quick Tips Box -->
+        <div class="profile-card" style="margin-top: var(--space-6); background: var(--color-surface-2);">
+          <h4 style="font-size: var(--font-size-sm); font-weight: 700; color: var(--color-text-primary); margin-bottom: var(--space-2);">
+            💡 Profile Tips
+          </h4>
+          <ul style="font-size: var(--font-size-xs); color: var(--color-text-secondary); display: flex; flex-direction: column; gap: var(--space-2);">
+            <li>• Use an accurate, descriptive professional title.</li>
+            <li>• Add 3 to 8 relevant skills you excel at.</li>
+            <li>• Set a competitive hourly rate.</li>
+            <li>• Include a clear bio explaining your process.</li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  function previewImage(event) {
+    const input = event.target;
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        let preview = document.getElementById('avatar-preview');
+        if (preview.tagName === 'IMG') {
+          preview.src = e.target.result;
+        } else {
+          // Replace div with img
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.className = 'avatar-preview-thumb';
+          img.id = 'avatar-preview';
+          preview.parentNode.replaceChild(img, preview);
+        }
+      }
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+</script>
+{% endblock %}

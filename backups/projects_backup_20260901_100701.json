@@ -1,0 +1,117 @@
+[
+  {
+    "_id": {
+      "$oid": "6a95a87504a55eb072d80304"
+    },
+    "projectId": 14,
+    "budget": 6500.0,
+    "clientId": 47,
+    "clientProfileId": null,
+    "createdAt": {
+      "$date": "2026-08-31T16:14:45.843000"
+    },
+    "deadline": null,
+    "description": "Proprietary LLM pipeline",
+    "freelancerId": 44,
+    "progress": 40,
+    "startDate": "2026-08-31",
+    "status": "in_progress",
+    "title": "User A Secret AI Portal",
+    "updatedAt": {
+      "$date": "2026-08-31T16:14:45.849000"
+    },
+    "userId": 47
+  },
+  {
+    "_id": {
+      "$oid": "6a95a88404a55eb072d8030b"
+    },
+    "projectId": 15,
+    "budget": 2400.0,
+    "clientId": 49,
+    "clientProfileId": null,
+    "createdAt": {
+      "$date": "2026-08-31T16:15:00.577000"
+    },
+    "deadline": null,
+    "description": "Product visualizations and motion design",
+    "freelancerId": 46,
+    "progress": 65,
+    "startDate": "2026-08-31",
+    "status": "in_progress",
+    "title": "3D Product Commercial Reel",
+    "updatedAt": {
+      "$date": "2026-08-31T16:15:00.583000"
+    },
+    "userId": 49
+  },
+  {
+    "_id": {
+      "$oid": "6a964aa704a55eb072d8031a"
+    },
+    "projectId": 16,
+    "budget": 6500.0,
+    "clientId": 55,
+    "clientProfileId": null,
+    "createdAt": {
+      "$date": "2026-09-01T03:46:47.576000"
+    },
+    "deadline": null,
+    "description": "Proprietary LLM pipeline",
+    "freelancerId": 52,
+    "progress": 40,
+    "startDate": "2026-09-01",
+    "status": "in_progress",
+    "title": "User A Secret AI Portal",
+    "updatedAt": {
+      "$date": "2026-09-01T03:46:47.581000"
+    },
+    "userId": 55
+  },
+  {
+    "_id": {
+      "$oid": "6a964d0c04a55eb072d80331"
+    },
+    "projectId": 17,
+    "budget": 6500.0,
+    "clientId": 72,
+    "clientProfileId": null,
+    "createdAt": {
+      "$date": "2026-09-01T03:57:00.153000"
+    },
+    "deadline": null,
+    "description": "Proprietary LLM pipeline",
+    "freelancerId": 63,
+    "progress": 40,
+    "startDate": "2026-09-01",
+    "status": "in_progress",
+    "title": "User A Secret AI Portal",
+    "updatedAt": {
+      "$date": "2026-09-01T03:57:00.157000"
+    },
+    "userId": 72
+  },
+  {
+    "_id": {
+      "$oid": "6a964d2804a55eb072d80338"
+    },
+    "projectId": 18,
+    "budget": 2400.0,
+    "clientId": 74,
+    "clientProfileId": null,
+    "createdAt": {
+      "$date": "2026-09-01T03:57:28.925000"
+    },
+    "deadline": null,
+    "description": "Product visualizations and motion design",
+    "freelancerId": 65,
+    "progress": 65,
+    "startDate": "2026-09-01",
+    "status": "in_progress",
+    "title": "3D Product Commercial Reel",
+    "updatedAt": {
+      "$date": "2026-09-01T03:57:28.930000"
+    },
+    "userId": 74
+  }
+]

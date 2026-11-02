@@ -1,0 +1,626 @@
+[
+  {
+    "_id": {
+      "$oid": "6a95a85d04a55eb072d802ff"
+    },
+    "freelancerId": 42,
+    "availability": "available",
+    "bio": "Freelancer profile for Jane Developer.",
+    "createdAt": {
+      "$date": "2026-08-31T16:14:21.774000"
+    },
+    "fullName": "Jane Developer",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-08-31T16:14:21.808000"
+    },
+    "userId": 45,
+    "username": "user_a81fc8"
+  },
+  {
+    "_id": {
+      "$oid": "6a95a85e04a55eb072d80301"
+    },
+    "freelancerId": 43,
+    "availability": "available",
+    "bio": "",
+    "createdAt": {
+      "$date": "2026-08-31T16:14:22.401000"
+    },
+    "fullName": "API Tester",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-08-31T16:14:22.409000"
+    },
+    "userId": 46,
+    "username": "api_user_eb2fe7"
+  },
+  {
+    "_id": {
+      "$oid": "6a95a87504a55eb072d80303"
+    },
+    "freelancerId": 44,
+    "availability": "available",
+    "bio": "User A custom bio",
+    "createdAt": {
+      "$date": "2026-08-31T16:14:45.658000"
+    },
+    "fullName": "Test User A",
+    "githubUrl": "",
+    "hourlyRate": 120.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Seattle, WA",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Lead AI Engineer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-08-31T16:14:45.832000"
+    },
+    "userId": 47,
+    "username": "usera_38c07b"
+  },
+  {
+    "_id": {
+      "$oid": "6a95a87604a55eb072d80307"
+    },
+    "freelancerId": 45,
+    "availability": "available",
+    "bio": "Freelancer profile for Test User B.",
+    "createdAt": {
+      "$date": "2026-08-31T16:14:46.032000"
+    },
+    "fullName": "Test User B",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-08-31T16:14:46.039000"
+    },
+    "userId": 48,
+    "username": "userb_38c07b"
+  },
+  {
+    "_id": {
+      "$oid": "6a95a88404a55eb072d80309"
+    },
+    "freelancerId": 46,
+    "availability": "available",
+    "bio": "Creating high-quality 3D animations, product visuals and cinematic motion graphics.",
+    "createdAt": {
+      "$date": "2026-08-31T16:15:00.345000"
+    },
+    "fullName": "Sai Dharshan",
+    "githubUrl": "https://github.com/saidharshan",
+    "hourlyRate": 85.0,
+    "isFeatured": false,
+    "linkedinUrl": "https://linkedin.com/in/saidharshan",
+    "location": "Chennai, India",
+    "phone": "",
+    "portfolioWebsite": "https://saidharshan.design",
+    "professionalTitle": "3D Motion Designer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-08-31T16:15:00.548000"
+    },
+    "userId": 49,
+    "username": "saidharshan_3397fa"
+  },
+  {
+    "_id": {
+      "$oid": "6a95a88404a55eb072d8030d"
+    },
+    "freelancerId": 47,
+    "availability": "available",
+    "bio": "Freelancer profile for Arun Kumar.",
+    "createdAt": {
+      "$date": "2026-08-31T16:15:00.753000"
+    },
+    "fullName": "Arun Kumar",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-08-31T16:15:00.759000"
+    },
+    "userId": 50,
+    "username": "arunkumar_3397fa"
+  },
+  {
+    "_id": {
+      "$oid": "6a95a8f204a55eb072d8030e"
+    },
+    "freelancerId": 7,
+    "availability": "available",
+    "bio": "Freelancer profile for Sai Dharshan.",
+    "createdAt": {
+      "$date": "2026-08-31T15:07:35.873000"
+    },
+    "fullName": "Sai Dharshan",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "+91 99409 68809",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-08-31T16:16:50.733000"
+    },
+    "userId": 10,
+    "username": "sai_"
+  },
+  {
+    "_id": {
+      "$oid": "6a9649d004a55eb072d80311"
+    },
+    "freelancerId": 48,
+    "availability": "available",
+    "bio": "Freelancer profile for Jane Developer.",
+    "createdAt": {
+      "$date": "2026-09-01T03:43:12.651000"
+    },
+    "fullName": "Jane Developer",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:43:12.672000"
+    },
+    "userId": 51,
+    "username": "user_07caf8"
+  },
+  {
+    "_id": {
+      "$oid": "6a9649d104a55eb072d80313"
+    },
+    "freelancerId": 49,
+    "availability": "available",
+    "bio": "",
+    "createdAt": {
+      "$date": "2026-09-01T03:43:13.112000"
+    },
+    "fullName": "API Tester",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:43:13.116000"
+    },
+    "userId": 52,
+    "username": "api_user_510b91"
+  },
+  {
+    "_id": {
+      "$oid": "6a964a9e04a55eb072d80315"
+    },
+    "freelancerId": 50,
+    "availability": "available",
+    "bio": "Freelancer profile for Jane Developer.",
+    "createdAt": {
+      "$date": "2026-09-01T03:46:38.662000"
+    },
+    "fullName": "Jane Developer",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:46:38.691000"
+    },
+    "userId": 53,
+    "username": "user_ea2f10"
+  },
+  {
+    "_id": {
+      "$oid": "6a964a9f04a55eb072d80317"
+    },
+    "freelancerId": 51,
+    "availability": "available",
+    "bio": "",
+    "createdAt": {
+      "$date": "2026-09-01T03:46:39.148000"
+    },
+    "fullName": "API Tester",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:46:39.152000"
+    },
+    "userId": 54,
+    "username": "api_user_260154"
+  },
+  {
+    "_id": {
+      "$oid": "6a964aa704a55eb072d80319"
+    },
+    "freelancerId": 52,
+    "availability": "available",
+    "bio": "User A custom bio",
+    "createdAt": {
+      "$date": "2026-09-01T03:46:47.413000"
+    },
+    "fullName": "Test User A",
+    "githubUrl": "",
+    "hourlyRate": 120.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Seattle, WA",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Lead AI Engineer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:46:47.567000"
+    },
+    "userId": 55,
+    "username": "usera_51d19a"
+  },
+  {
+    "_id": {
+      "$oid": "6a964aa704a55eb072d8031d"
+    },
+    "freelancerId": 53,
+    "availability": "available",
+    "bio": "Freelancer profile for Test User B.",
+    "createdAt": {
+      "$date": "2026-09-01T03:46:47.729000"
+    },
+    "fullName": "Test User B",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:46:47.735000"
+    },
+    "userId": 56,
+    "username": "userb_51d19a"
+  },
+  {
+    "_id": {
+      "$oid": "6a964c1004a55eb072d8031f"
+    },
+    "freelancerId": 54,
+    "availability": "available",
+    "bio": "Freelancer profile for Test Freelancer One.",
+    "createdAt": {
+      "$date": "2026-09-01T03:52:48.389000"
+    },
+    "fullName": "Test Freelancer One",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:52:48.421000"
+    },
+    "userId": 57,
+    "username": "freelancer_009364a6"
+  },
+  {
+    "_id": {
+      "$oid": "6a964c4704a55eb072d80322"
+    },
+    "freelancerId": 56,
+    "availability": "available",
+    "bio": "Freelancer profile for Test Freelancer One.",
+    "createdAt": {
+      "$date": "2026-09-01T03:53:43.284000"
+    },
+    "fullName": "Test Freelancer One",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:53:43.292000"
+    },
+    "userId": 61,
+    "username": "freelancer_a20bc897"
+  },
+  {
+    "_id": {
+      "$oid": "6a964c7904a55eb072d80326"
+    },
+    "freelancerId": 58,
+    "availability": "available",
+    "bio": "Freelancer profile for Test Freelancer One.",
+    "createdAt": {
+      "$date": "2026-09-01T03:54:33.131000"
+    },
+    "fullName": "Test Freelancer One",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:54:33.162000"
+    },
+    "userId": 65,
+    "username": "freelancer_be012c38"
+  },
+  {
+    "_id": {
+      "$oid": "6a964cca04a55eb072d8032a"
+    },
+    "freelancerId": 60,
+    "availability": "available",
+    "bio": "Freelancer profile for Jane Developer.",
+    "createdAt": {
+      "$date": "2026-09-01T03:55:54.116000"
+    },
+    "fullName": "Jane Developer",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:55:54.136000"
+    },
+    "userId": 69,
+    "username": "user_ed3295"
+  },
+  {
+    "_id": {
+      "$oid": "6a964cf504a55eb072d8032c"
+    },
+    "freelancerId": 61,
+    "availability": "available",
+    "bio": "Freelancer profile for Jane Developer.",
+    "createdAt": {
+      "$date": "2026-09-01T03:56:37.725000"
+    },
+    "fullName": "Jane Developer",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:56:37.745000"
+    },
+    "userId": 70,
+    "username": "user_a76a40"
+  },
+  {
+    "_id": {
+      "$oid": "6a964cf604a55eb072d8032e"
+    },
+    "freelancerId": 62,
+    "availability": "available",
+    "bio": "",
+    "createdAt": {
+      "$date": "2026-09-01T03:56:38.210000"
+    },
+    "fullName": "API Tester",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:56:38.214000"
+    },
+    "userId": 71,
+    "username": "api_user_edbd88"
+  },
+  {
+    "_id": {
+      "$oid": "6a964d0b04a55eb072d80330"
+    },
+    "freelancerId": 63,
+    "availability": "available",
+    "bio": "User A custom bio",
+    "createdAt": {
+      "$date": "2026-09-01T03:56:59.948000"
+    },
+    "fullName": "Test User A",
+    "githubUrl": "",
+    "hourlyRate": 120.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Seattle, WA",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Lead AI Engineer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:57:00.131000"
+    },
+    "userId": 72,
+    "username": "usera_4a21f0"
+  },
+  {
+    "_id": {
+      "$oid": "6a964d0c04a55eb072d80334"
+    },
+    "freelancerId": 64,
+    "availability": "available",
+    "bio": "Freelancer profile for Test User B.",
+    "createdAt": {
+      "$date": "2026-09-01T03:57:00.322000"
+    },
+    "fullName": "Test User B",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:57:00.326000"
+    },
+    "userId": 73,
+    "username": "userb_4a21f0"
+  },
+  {
+    "_id": {
+      "$oid": "6a964d2804a55eb072d80336"
+    },
+    "freelancerId": 65,
+    "availability": "available",
+    "bio": "Creating high-quality 3D animations, product visuals and cinematic motion graphics.",
+    "createdAt": {
+      "$date": "2026-09-01T03:57:28.756000"
+    },
+    "fullName": "Sai Dharshan",
+    "githubUrl": "https://github.com/saidharshan",
+    "hourlyRate": 85.0,
+    "isFeatured": false,
+    "linkedinUrl": "https://linkedin.com/in/saidharshan",
+    "location": "Chennai, India",
+    "phone": "",
+    "portfolioWebsite": "https://saidharshan.design",
+    "professionalTitle": "3D Motion Designer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:57:28.895000"
+    },
+    "userId": 74,
+    "username": "saidharshan_167cd1"
+  },
+  {
+    "_id": {
+      "$oid": "6a964d2904a55eb072d8033a"
+    },
+    "freelancerId": 66,
+    "availability": "available",
+    "bio": "Freelancer profile for Arun Kumar.",
+    "createdAt": {
+      "$date": "2026-09-01T03:57:29.107000"
+    },
+    "fullName": "Arun Kumar",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T03:57:29.111000"
+    },
+    "userId": 75,
+    "username": "arunkumar_167cd1"
+  },
+  {
+    "_id": {
+      "$oid": "6a96538f04a55eb072d8033c"
+    },
+    "freelancerId": 67,
+    "availability": "available",
+    "bio": "Freelancer profile for Ram.",
+    "createdAt": {
+      "$date": "2026-09-01T04:24:47.219000"
+    },
+    "fullName": "Ram",
+    "githubUrl": "",
+    "hourlyRate": 45.0,
+    "isFeatured": false,
+    "linkedinUrl": "",
+    "location": "Remote",
+    "phone": "",
+    "portfolioWebsite": "",
+    "professionalTitle": "Freelancer",
+    "startingPrice": 50.0,
+    "updatedAt": {
+      "$date": "2026-09-01T04:24:47.227000"
+    },
+    "userId": 76,
+    "username": "ram_dev"
+  }
+]

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}401 — Unauthorized · WorkBridge{% endblock %}
+{% block body_class %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-section" aria-label="401 Unauthorized">
+  <div class="container">
+    <div class="error-content">
+      <div class="error-code" aria-hidden="true">401</div>
+      <h1 class="error-title">Authentication Required</h1>
+      <p class="error-desc">
+        You must be logged in to access this resource.
+      </p>
+      <div class="error-actions">
+        <a href="{{ url_for('auth.login') }}" class="btn btn-primary" id="error-401-login-btn">Log In</a>
+        <a href="{{ url_for('main.home') }}" class="btn btn-outline" id="error-401-home-btn">Go to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}404 — Page Not Found · WorkBridge{% endblock %}
+{% block body_class %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-section" aria-label="404 Error">
+  <div class="container">
+    <div class="error-content">
+      <div class="error-code" aria-hidden="true">404</div>
+      <h1 class="error-title">Page Not Found</h1>
+      <p class="error-desc">
+        The page you're looking for doesn't exist or has been moved.
+      </p>
+      <div class="error-actions">
+        <a href="{{ url_for('main.home') }}" class="btn btn-primary" id="error-404-home-btn">Go to Home</a>
+        <a href="{{ url_for('main.explore') }}" class="btn btn-outline" id="error-404-explore-btn">Explore Talent</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

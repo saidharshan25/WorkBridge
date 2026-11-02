@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>{% block title %}WorkBridge — The Independent Work Marketplace{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}WorkBridge connects skilled independent professionals with ambitious companies. Direct contracts, milestone escrow protection, and transparent collaboration.{% endblock %}" />
+  <meta name="theme-color" content="#1F6B4F" />
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="WorkBridge" />
+  <meta property="og:title" content="{% block og_title %}WorkBridge — The Independent Work Marketplace{% endblock %}" />
+  <meta property="og:description" content="Direct contracts, milestone escrow protection, and transparent collaboration." />
+  <meta property="og:type" content="website" />
+
+  <!-- Typography: Fraunces (Display Serif) & Inter (Geometric Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Modular Stylesheets (Tokens, Base, Components, Toggles) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/toggles.css') }}" />
+  {% if request.endpoint == 'main.home' or request.path == '/' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}" />
+  {% endif %}
+
+  <!-- Theme initialization script (runs before body to prevent FOUC) -->
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('wb-theme');
+        if (!saved) {
+          saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+  <!-- Accessible Screen Reader Live Announcer -->
+  <div id="wb-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ================================================================
+       1. STICKY NAVBAR
+       ================================================================ -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <nav class="navbar" role="navigation" aria-label="Main Navigation">
+
+        <!-- Brand Identity -->
+        <a href="{{ url_for('main.home') }}" class="nav-brand" aria-label="WorkBridge Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"/>
+              <path d="M18 8h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4"/>
+              <circle cx="8" cy="12" r="2"/>
+            </svg>
+          </span>
+          <span class="brand-text">WorkBridge</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="nav-links" role="list">
+          <li>
+            <a href="{{ url_for('jobs.list_jobs') }}" class="nav-link {% if request.endpoint and request.endpoint.startswith('jobs.') %}is-active{% endif %}">
+              Find Jobs
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('main.explore') }}" class="nav-link {% if request.endpoint == 'main.explore' %}is-active{% endif %}">
+              Explore Talent
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('main.home') }}#how-it-works" class="nav-link">
+              How It Works
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('main.home') }}#fees" class="nav-link">
+              Pricing
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('main.home') }}#faq" class="nav-link">
+              About
+            </a>
+          </li>
+        </ul>
+
+        <!-- Right Side Nav Actions -->
+        <div class="nav-actions">
+          <!-- Currency Dropdown (USD / EUR / INR) -->
+          <div class="currency-dropdown">
+            <button
+              type="button"
+              class="currency-btn"
+              id="currency-trigger"
+              aria-label="Selected currency: USD"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <span class="currency-code">USD</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="currency-menu" id="currency-menu" role="menu" aria-labelledby="currency-trigger">
+              <button type="button" class="currency-item is-selected" data-currency="USD" role="menuitem">
+                <span>USD ($)</span>
+              </button>
+              <button type="button" class="currency-item" data-currency="EUR" role="menuitem">
+                <span>EUR (€)</span>
+              </button>
+              <button type="button" class="currency-item" data-currency="INR" role="menuitem">
+                <span>INR (₹)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dark / Light Mode Toggle Button (40px button with 18px SVG) -->
+          <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle theme">
+            <!-- Sun icon (shown in dark mode) -->
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <!-- Moon icon (shown in light mode) -->
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+
+          {% if session.get('user_id') %}
+            <!-- Authenticated Actions -->
+            <a href="{{ url_for('notifications.notification_center') }}" class="btn btn-ghost btn-sm" aria-label="Notifications" title="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+              </svg>
+              {% if unread_notifications_count and unread_notifications_count > 0 %}
+                <span class="chip chip--accent" style="padding: 1px 6px; font-size: 11px;">{{ unread_notifications_count }}</span>
+              {% endif %}
+            </a>
+
+            <a href="{{ url_for('messages.inbox') }}" class="btn btn-ghost btn-sm" aria-label="Messages" title="Messages">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </a>
+
+            {% if session.get('role') == 'freelancer' %}
+              <a href="{{ url_for('freelancer.dashboard') }}" class="btn btn-outline btn-sm">Dashboard</a>
+            {% else %}
+              <a href="{{ url_for('client.create_job') }}" class="btn btn-primary btn-sm">Post a Job</a>
+              <a href="{{ url_for('client.dashboard') }}" class="btn btn-outline btn-sm">Dashboard</a>
+            {% endif %}
+
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-ghost btn-sm">Log Out</a>
+
+          {% else %}
+            <!-- Visitor Actions -->
+            <a href="{{ url_for('auth.login') }}" class="btn btn-ghost btn-sm">Log In</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm">Get Started</a>
+          {% endif %}
+
+          <!-- Mobile Hamburger Toggle Button -->
+          <button type="button" class="nav-toggle-btn" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="bar" aria-hidden="true"></span>
+            <span class="bar" aria-hidden="true"></span>
+            <span class="bar" aria-hidden="true"></span>
+          </button>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer (Slide-down overlay) -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mobile-menu-drawer">
+      <nav class="mobile-nav-links">
+        <a href="{{ url_for('main.home') }}">
+          <span>Home</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="{{ url_for('jobs.list_jobs') }}">
+          <span>Find Jobs</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="{{ url_for('main.explore') }}">
+          <span>Explore Talent</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="{{ url_for('main.home') }}#how-it-works">
+          <span>How It Works</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="{{ url_for('main.home') }}#fees">
+          <span>Transparent Fees</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="{{ url_for('main.home') }}#faq">
+          <span>About &amp; FAQ</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </nav>
+
+      <div class="mobile-nav-actions">
+        {% if session.get('user_id') %}
+          {% if session.get('role') == 'freelancer' %}
+            <a href="{{ url_for('freelancer.dashboard') }}" class="btn btn-primary btn-full">Freelancer Dashboard</a>
+            <a href="{{ url_for('freelancer.my_proposals') }}" class="btn btn-outline btn-full">My Proposals</a>
+          {% else %}
+            <a href="{{ url_for('client.create_job') }}" class="btn btn-primary btn-full">Post a Project</a>
+            <a href="{{ url_for('client.dashboard') }}" class="btn btn-outline btn-full">Client Dashboard</a>
+          {% endif %}
+          <a href="{{ url_for('messages.inbox') }}" class="btn btn-ghost btn-full">Direct Messages</a>
+          <a href="{{ url_for('auth.logout') }}" class="btn btn-ghost btn-full">Log Out</a>
+        {% else %}
+          <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-full">Get Started</a>
+          <a href="{{ url_for('auth.login') }}" class="btn btn-outline btn-full">Log In</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       2. FLASH NOTIFICATIONS
+       ================================================================ -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container" role="region" aria-label="Notifications" aria-live="polite">
+        {% for category, message in messages %}
+          <div class="flash-message flash-message--{{ category }}">
+            <span>{{ message }}</span>
+            <button type="button" class="flash-message__close" aria-label="Dismiss alert">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- ================================================================
+       3. MAIN CONTENT
+       ================================================================ -->
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ================================================================
+       4. EDITORIAL FOOTER (With Working Language Dropdown)
+       ================================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Column 1: Brand & Purpose -->
+        <div class="footer-brand-col">
+          <a href="{{ url_for('main.home') }}" class="nav-brand" style="margin-bottom: 8px;">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"/>
+                <path d="M18 8h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4"/>
+                <circle cx="8" cy="12" r="2"/>
+              </svg>
+            </span>
+            <span class="brand-text">WorkBridge</span>
+          </a>
+          <p>
+            An independent marketplace connecting senior freelancers with ambitious teams. Direct agreements, milestone escrow, and verified reputation.
+          </p>
+          <div class="footer-social-links" aria-label="WorkBridge on social channels">
+            <a href="#" class="social-link" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                <path d="M9 18c-4.51 2-5-2-7-2"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect width="4" height="12" x="2" y="9"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Clients -->
+        <div>
+          <h3 class="footer-col-title">Clients</h3>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('client.create_job') if session.get('role') == 'client' else url_for('auth.register') + '?role=client' }}" class="footer-link">Post a Project</a></li>
+            <li><a href="{{ url_for('main.explore') }}" class="footer-link">Explore Talent Directory</a></li>
+            <li><a href="{{ url_for('main.home') }}#how-it-works" class="footer-link">Escrow &amp; Milestones</a></li>
+            <li><a href="{{ url_for('jobs.list_jobs', category='Web Development') }}" class="footer-link">Hire Engineers</a></li>
+            <li><a href="{{ url_for('jobs.list_jobs', category='UI/UX Design') }}" class="footer-link">Hire Product Designers</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Freelancers -->
+        <div>
+          <h3 class="footer-col-title">Freelancers</h3>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('jobs.list_jobs') }}" class="footer-link">Browse Open Jobs</a></li>
+            <li><a href="{{ url_for('auth.register') }}?role=freelancer" class="footer-link">Create Profile</a></li>
+            <li><a href="{{ url_for('main.home') }}#how-it-works" class="footer-link">Proposal Guide</a></li>
+            <li><a href="{{ url_for('contracts.list_contracts') if session.get('user_id') else url_for('auth.login') }}" class="footer-link">Contract Workspaces</a></li>
+            <li><a href="{{ url_for('main.explore') }}" class="footer-link">Talent Directory</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Company -->
+        <div>
+          <h3 class="footer-col-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('main.home') }}" class="footer-link">About WorkBridge</a></li>
+            <li><a href="{{ url_for('main.home') }}#testimonials" class="footer-link">Customer Stories</a></li>
+            <li><a href="{{ url_for('main.home') }}#fees" class="footer-link">Transparent Fees</a></li>
+            <li><a href="{{ url_for('main.home') }}#faq" class="footer-link">Trust &amp; Verification</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 5: Support -->
+        <div>
+          <h3 class="footer-col-title">Support</h3>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('main.home') }}#faq" class="footer-link">Help &amp; FAQ</a></li>
+            <li><a href="{{ url_for('messages.inbox') if session.get('user_id') else url_for('auth.login') }}" class="footer-link">Contact Support</a></li>
+            <li><a href="#" class="footer-link">Terms of Service</a></li>
+            <li><a href="#" class="footer-link">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom Strip (With Language Selector) -->
+      <div class="footer-bottom">
+        <div>
+          &copy; {{ 2026 }} WorkBridge Inc. Built with Python Flask, Jinja2, and MongoDB.
+        </div>
+        <div class="footer-bottom-controls">
+          <!-- Working Language Dropdown -->
+          <div class="lang-dropdown">
+            <button
+              type="button"
+              class="lang-btn"
+              id="footer-lang-btn"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-label="Select language"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" x2="22" y1="12" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              <span class="lang-label">English (US)</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="lang-menu" id="footer-lang-menu" role="menu" aria-labelledby="footer-lang-btn">
+              <button type="button" class="lang-item is-selected" data-lang="English (US)" role="menuitem">English (US)</button>
+              <button type="button" class="lang-item" data-lang="English (UK)" role="menuitem">English (UK)</button>
+              <button type="button" class="lang-item" data-lang="Deutsch" role="menuitem">Deutsch</button>
+              <button type="button" class="lang-item" data-lang="Français" role="menuitem">Français</button>
+            </div>
+          </div>
+
+          <div class="footer-bottom-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Security</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       MODULAR JAVASCRIPT
+       ================================================================ -->
+  <script src="{{ url_for('static', filename='js/toggles.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/currency.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/nav.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/hero-toggle.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/jobs-view.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/accordion.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/reveal.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+  {% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

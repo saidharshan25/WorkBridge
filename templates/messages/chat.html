@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}Chat with {{ partner.name }} — WorkBridge{% endblock %}
+{% block meta_description %}Direct conversation with {{ partner.name }} on WorkBridge.{% endblock %}
+{% block body_class %}page-chat{% endblock %}
+
+{% block content %}
+<section class="chat-section" aria-label="Conversation with {{ partner.name }}">
+  <div class="container chat-container">
+
+    <!-- Chat Header -->
+    <div class="chat-header">
+      <a href="{{ url_for('messages.inbox') }}" class="chat-back-btn" aria-label="Back to Inbox">
+        ← Back
+      </a>
+
+      <div class="chat-partner-info">
+        <div class="chat-avatar">
+          {{ partner.name[:1].upper() }}
+        </div>
+        <div class="chat-meta">
+          <div class="chat-name-row">
+            <h1 class="chat-partner-name">{{ partner.name }}</h1>
+            <span class="partner-role-badge partner-role-badge--{{ partner.role }}">{{ partner.role|capitalize }}</span>
+          </div>
+          <p class="chat-partner-subtitle">
+            {{ partner.title }} {% if partner.location and partner.location != 'Remote' %}· 📍 {{ partner.location }}{% endif %}
+          </p>
+        </div>
+      </div>
+
+      {% if partner.role == 'freelancer' %}
+        <a href="{{ url_for('freelancer.public_profile', user_id=partner.id) }}" class="btn btn-outline btn-sm">
+          View Profile
+        </a>
+      {% endif %}
+    </div>
+
+    <!-- Chat Messages History Container -->
+    <div class="chat-messages-box" id="chat-messages-box" role="log" aria-live="polite">
+      {% if messages and messages|length > 0 %}
+        {% for msg in messages %}
+          <div class="message-bubble-wrap {% if msg.is_mine %}message--mine{% else %}message--theirs{% endif %}" data-msg-id="{{ msg.id }}">
+            <div class="message-bubble">
+              <p class="message-text">{{ msg.text }}</p>
+              <div class="message-time">
+                {{ msg.created_at.strftime('%b %d, %H:%M') if msg.created_at.strftime else msg.created_at }}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="chat-start-notice" id="chat-start-notice">
+          <div class="cs-icon">💬</div>
+          <h3>Start the conversation with {{ partner.name }}</h3>
+          <p>Discuss your project scope, requirements, deliverables, or questions.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Message Input Form -->
+    <div class="chat-input-area">
+      <form method="POST" action="{{ url_for('messages.chat', partner_id=partner.id) }}" class="chat-form" id="chat-form">
+        <input type="hidden" name="csrf_token" id="csrf-token" value="{{ csrf_token() }}" />
+        
+        <input
+          type="text"
+          name="message"
+          id="message-input"
+          class="chat-input-field"
+          placeholder="Type your message to {{ partner.name.split()[0] }}..."
+          autocomplete="off"
+          required
+          autofocus
+        />
+        
+        <button type="submit" class="btn btn-primary chat-send-btn" id="send-msg-btn">
+          Send Message
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function() {
+    const box = document.getElementById('chat-messages-box');
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('message-input');
+    const sendBtn = document.getElementById('send-msg-btn');
+    const csrfToken = document.getElementById('csrf-token') ? document.getElementById('csrf-token').value : '';
+    const partnerId = "{{ partner.id }}";
+    const updatesUrl = "{{ url_for('messages.get_updates', partner_id=partner.id) }}";
+
+    function scrollToBottom() {
+      if (box) {
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+    scrollToBottom();
+
+    // Track last seen message ID
+    let lastMsgId = "";
+    const existingMsgEls = box.querySelectorAll('[data-msg-id]');
+    if (existingMsgEls.length > 0) {
+      lastMsgId = existingMsgEls[existingMsgEls.length - 1].getAttribute('data-msg-id');
+    }
+
+    function appendMessageBubble(msg) {
+      if (!box || !msg || !msg.id) return;
+      if (box.querySelector(`[data-msg-id="${msg.id}"]`)) return; // duplicate prevention
+
+      const startNotice = document.getElementById('chat-start-notice');
+      if (startNotice) {
+        startNotice.remove();
+      }
+
+      const wrap = document.createElement('div');
+      wrap.className = 'message-bubble-wrap ' + (msg.is_mine ? 'message--mine' : 'message--theirs');
+      wrap.setAttribute('data-msg-id', msg.id);
+
+      const bubble = document.createElement('div');
+      bubble.className = 'message-bubble';
+
+      const p = document.createElement('p');
+      p.className = 'message-text';
+      p.textContent = msg.text; // Safe text rendering
+
+      const timeDiv = document.createElement('div');
+      timeDiv.className = 'message-time';
+      timeDiv.textContent = msg.created_at || 'Just now';
+
+      bubble.appendChild(p);
+      bubble.appendChild(timeDiv);
+      wrap.appendChild(bubble);
+      box.appendChild(wrap);
+
+      lastMsgId = msg.id;
+      scrollToBottom();
+    }
+
+    // Async message sending
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        const text = input.value.trim();
+        if (!text) return;
+
+        // Try AJAX send
+        e.preventDefault();
+        sendBtn.disabled = true;
+
+        fetch(form.action, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+            'X-CSRFToken': csrfToken
+          },
+          body: JSON.stringify({ message: text })
+        })
+        .then(res => {
+          if (!res.ok) throw new Error('Send failed');
+          return res.json();
+        })
+        .then(data => {
+          if (data && data.success && data.message) {
+            appendMessageBubble(data.message);
+            input.value = '';
+          }
+        })
+        .catch(err => {
+          // If AJAX fails for any reason, submit normally
+          console.warn('AJAX send failed, falling back to form submit:', err);
+          form.submit();
+        })
+        .finally(() => {
+          sendBtn.disabled = false;
+          input.focus();
+        });
+      });
+    }
+
+    // Polling for real-time updates every 2.5 seconds
+    let isPolling = false;
+    function pollUpdates() {
+      if (isPolling) return;
+      isPolling = true;
+
+      const url = updatesUrl + (lastMsgId ? '?after=' + encodeURIComponent(lastMsgId) : '');
+      fetch(url, {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.messages && Array.isArray(data.messages)) {
+          data.messages.forEach(m => appendMessageBubble(m));
+        }
+      })
+      .catch(err => {
+        // Silently tolerate transient network issues
+      })
+      .finally(() => {
+        isPolling = false;
+      });
+    }
+
+    setInterval(pollUpdates, 2500);
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,381 @@
+{% extends "base.html" %}
+
+{% block title %}Find Freelance Jobs & Projects — WorkBridge{% endblock %}
+{% block meta_description %}Browse open freelance projects across software engineering, UI/UX design, 3D motion, AI, and content creation on WorkBridge.{% endblock %}
+{% block body_class %}page-jobs{% endblock %}
+
+{% block content %}
+<section style="padding: var(--space-10) 0 var(--space-16); background: var(--bg); min-height: 80vh;">
+  <div class="container">
+
+    <!-- Hero Header -->
+    <div style="text-align: center; max-width: 760px; margin: 0 auto var(--space-8);">
+      <div class="badge badge-accent" style="display: inline-block; margin-bottom: var(--space-2);">
+        Marketplace Opportunities
+      </div>
+      <h1 style="font-family: var(--font-serif); font-size: var(--text-4xl); font-weight: 700; color: var(--text-primary); margin-bottom: var(--space-2); letter-spacing: var(--tracking-tight);">
+        Explore Open Projects & Jobs
+      </h1>
+      <p style="font-size: var(--text-base); color: var(--text-secondary);">
+        Discover quality remote freelance opportunities, submit bids, and collaborate directly with verified clients.
+      </p>
+    </div>
+
+    <!-- Search & Filter Controls Card -->
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); margin-bottom: var(--space-8); box-shadow: var(--shadow-subtle);">
+      <form method="GET" action="{{ url_for('jobs.list_jobs') }}" id="jobs-filter-form">
+        
+        <!-- Search bar row -->
+        <div style="display: flex; gap: var(--space-3); margin-bottom: var(--space-5); flex-wrap: wrap;">
+          <input
+            type="text"
+            name="q"
+            id="jobs-search-input"
+            placeholder="Search by keywords, technologies, skills (e.g. Python, React, UI)..."
+            value="{{ q }}"
+            style="flex: 1; min-width: 260px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: var(--text-sm); background: var(--surface); color: var(--text-primary);"
+          />
+          <button type="submit" class="btn btn-primary" style="padding: 10px 22px; font-weight: 600;">
+            Search Jobs
+          </button>
+          {% if q or selected_category or selected_skill or selected_budget_type or min_budget or max_budget or (sort_by and sort_by != 'newest') %}
+            <a href="{{ url_for('jobs.list_jobs') }}" class="btn btn-outline" style="padding: 10px 18px;">
+              Reset Filters
+            </a>
+          {% endif %}
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div style="margin-bottom: var(--space-5);">
+          <div style="font-size: var(--text-xs); font-weight: 600; color: var(--text-secondary); margin-bottom: var(--space-2); text-transform: uppercase; letter-spacing: 0.05em;">
+            Categories
+          </div>
+          <div class="chip-toggle-group" id="job-category-chips" role="group" aria-label="Filter by category">
+            <a href="{{ url_for('jobs.list_jobs', q=q, budget_type=selected_budget_type, min_budget=min_budget, max_budget=max_budget, sort=sort_by) }}"
+               class="chip-toggle {% if not selected_category %}is-active{% endif %}"
+               role="button"
+               aria-pressed="{% if not selected_category %}true{% else %}false{% endif %}">
+              All Categories
+            </a>
+            {% for cat in ['Development', 'Design', 'Writing', 'Marketing'] %}
+              <a href="{{ url_for('jobs.list_jobs', category=cat, q=q, budget_type=selected_budget_type, min_budget=min_budget, max_budget=max_budget, sort=sort_by) }}"
+                 class="chip-toggle {% if selected_category == cat %}is-active{% endif %}"
+                 role="button"
+                 aria-pressed="{% if selected_category == cat %}true{% else %}false{% endif %}">
+                {{ cat }}
+              </a>
+            {% endfor %}
+            {% if categories %}
+              {% for cat in categories %}
+                {% if cat not in ['Development', 'Design', 'Writing', 'Marketing'] %}
+                  <a href="{{ url_for('jobs.list_jobs', category=cat, q=q, budget_type=selected_budget_type, min_budget=min_budget, max_budget=max_budget, sort=sort_by) }}"
+                     class="chip-toggle {% if selected_category == cat %}is-active{% endif %}"
+                     role="button"
+                     aria-pressed="{% if selected_category == cat %}true{% else %}false{% endif %}">
+                    {{ cat }}
+                  </a>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Interactive Filter Row: Rate Type Segmented + Remote Switch + Budget Inputs + Sort -->
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; padding-top: var(--space-4); border-top: 1px solid var(--border-subtle);">
+          
+          <!-- Fixed price / Hourly Segmented Toggle -->
+          <div>
+            <label style="display: block; font-size: var(--text-xs); font-weight: 600; color: var(--text-secondary); margin-bottom: var(--space-1);">
+              Rate Type
+            </label>
+            <div class="segmented segmented--sm" data-toggle-group="job-rate-type" role="tablist" aria-label="Filter by rate type">
+              <input type="hidden" name="budget_type" id="hidden-budget-type" value="{{ selected_budget_type }}" />
+              <button
+                type="button"
+                class="segmented__btn {% if not selected_budget_type %}is-active{% endif %}"
+                data-value=""
+                role="tab"
+                aria-selected="{% if not selected_budget_type %}true{% else %}false{% endif %}"
+                onclick="document.getElementById('hidden-budget-type').value=''; document.getElementById('jobs-filter-form').submit();"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="segmented__btn {% if selected_budget_type == 'fixed' %}is-active{% endif %}"
+                data-value="fixed"
+                role="tab"
+                aria-selected="{% if selected_budget_type == 'fixed' %}true{% else %}false{% endif %}"
+                onclick="document.getElementById('hidden-budget-type').value='fixed'; document.getElementById('jobs-filter-form').submit();"
+              >
+                Fixed Price
+              </button>
+              <button
+                type="button"
+                class="segmented__btn {% if selected_budget_type == 'hourly' %}is-active{% endif %}"
+                data-value="hourly"
+                role="tab"
+                aria-selected="{% if selected_budget_type == 'hourly' %}true{% else %}false{% endif %}"
+                onclick="document.getElementById('hidden-budget-type').value='hourly'; document.getElementById('jobs-filter-form').submit();"
+              >
+                Hourly
+              </button>
+            </div>
+          </div>
+
+          <!-- Remote Only Accessible Switch -->
+          <div style="padding-bottom: 4px;">
+            <label class="switch" data-persist="wb-remote-only">
+              <input type="checkbox" class="switch__input" name="remote_only" id="filter-remote-only" />
+              <span class="switch__track"><span class="switch__thumb"></span></span>
+              <span class="switch__label">Remote only</span>
+            </label>
+          </div>
+
+          <!-- Min Budget -->
+          <div style="width: 120px;">
+            <label for="filter-min-budget" style="display: block; font-size: var(--text-xs); font-weight: 600; color: var(--text-secondary); margin-bottom: var(--space-1);">
+              Min ($)
+            </label>
+            <input
+              type="number"
+              id="filter-min-budget"
+              name="min_budget"
+              placeholder="Min"
+              value="{{ min_budget }}"
+              min="0"
+              style="width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: var(--text-xs); background: var(--surface); color: var(--text-primary);"
+            />
+          </div>
+
+          <!-- Max Budget -->
+          <div style="width: 120px;">
+            <label for="filter-max-budget" style="display: block; font-size: var(--text-xs); font-weight: 600; color: var(--text-secondary); margin-bottom: var(--space-1);">
+              Max ($)
+            </label>
+            <input
+              type="number"
+              id="filter-max-budget"
+              name="max_budget"
+              placeholder="Max"
+              value="{{ max_budget }}"
+              min="0"
+              style="width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: var(--text-xs); background: var(--surface); color: var(--text-primary);"
+            />
+          </div>
+
+          <!-- Sort Segmented Control -->
+          <div style="margin-left: auto;">
+            <label style="display: block; font-size: var(--text-xs); font-weight: 600; color: var(--text-secondary); margin-bottom: var(--space-1);">
+              Sort By
+            </label>
+            <input type="hidden" name="sort" id="hidden-sort" value="{{ sort_by or 'newest' }}" />
+            <div class="segmented segmented--sm" data-toggle-group="job-sort" role="tablist" aria-label="Sort jobs">
+              <button
+                type="button"
+                class="segmented__btn {% if sort_by != 'budget_high' and sort_by != 'budget_low' %}is-active{% endif %}"
+                data-value="newest"
+                role="tab"
+                aria-selected="{% if sort_by != 'budget_high' and sort_by != 'budget_low' %}true{% else %}false{% endif %}"
+                onclick="document.getElementById('hidden-sort').value='newest'; document.getElementById('jobs-filter-form').submit();"
+              >
+                Newest
+              </button>
+              <button
+                type="button"
+                class="segmented__btn {% if sort_by == 'budget_high' %}is-active{% endif %}"
+                data-value="budget_high"
+                role="tab"
+                aria-selected="{% if sort_by == 'budget_high' %}true{% else %}false{% endif %}"
+                onclick="document.getElementById('hidden-sort').value='budget_high'; document.getElementById('jobs-filter-form').submit();"
+              >
+                Highest Budget
+              </button>
+              <button
+                type="button"
+                class="segmented__btn {% if sort_by == 'budget_low' %}is-active{% endif %}"
+                data-value="budget_low"
+                role="tab"
+                aria-selected="{% if sort_by == 'budget_low' %}true{% else %}false{% endif %}"
+                onclick="document.getElementById('hidden-sort').value='budget_low'; document.getElementById('jobs-filter-form').submit();"
+              >
+                Lowest Budget
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </form>
+    </div>
+
+    <!-- Results Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6); flex-wrap: wrap; gap: var(--space-3);">
+      <div style="font-size: var(--text-sm); color: var(--text-secondary);">
+        Showing <strong style="color: var(--text-primary);">{{ jobs|length }}</strong> of <strong style="color: var(--text-primary);">{{ total_jobs }}</strong> open project{{ 's' if total_jobs != 1 else '' }}
+        {% if q %}for "<em>{{ q }}</em>"{% endif %}
+      </div>
+
+      <!-- Grid / List View Toggle -->
+      <div class="section-actions">
+        <div class="view-toggle" data-target="#jobs-container" data-persist="wb-jobs-view" role="group" aria-label="Job list layout">
+          <button type="button" class="view-toggle__btn is-active" data-view="grid" title="Grid view" aria-label="Grid view" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </button>
+          <button type="button" class="view-toggle__btn" data-view="list" title="List view" aria-label="List view" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jobs Grid Container -->
+    {% if jobs and jobs|length > 0 %}
+      <div id="jobs-container" class="jobs-grid-v2" data-view-target="jobs-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--space-6); margin-bottom: var(--space-10);">
+        {% for j in jobs %}
+          <div class="stat-card" style="display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-subtle); transition: transform 0.2s, box-shadow 0.2s;">
+            
+            <!-- Top Card Header -->
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-3);">
+                <span class="badge badge-accent">
+                  {{ j.category }}
+                </span>
+                
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-weight: 700; font-size: var(--text-lg); color: var(--text-primary); white-space: nowrap;">
+                    {% if j.budget is defined and j.budget is not none %}${{ "%.2f"|format(j.budget) }}{% else %}Negotiable{% endif %} <span style="font-size: var(--text-xs); font-weight: 500; color: var(--text-muted);">{{ '/hr' if j.budget_type == 'hourly' else 'fixed' }}</span>
+                  </span>
+
+                  <!-- Save Job Heart Icon Toggle -->
+                  <button
+                    type="button"
+                    class="icon-toggle"
+                    data-action="save"
+                    data-id="{{ j._id }}"
+                    data-name="{{ j.title }}"
+                    aria-label="Save {{ j.title }}"
+                    title="Save job to list"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Title -->
+              <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--text-primary); margin-bottom: var(--space-2); line-height: var(--leading-tight);">
+                <a href="{{ url_for('jobs.view_job', job_id=j._id) }}" style="color: inherit; text-decoration: none;">
+                  {{ j.title }}
+                </a>
+              </h2>
+
+              <!-- Client & Meta -->
+              <div style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2);">
+                <span>Posted by <strong>{{ j.client_name }}</strong></span>
+                <span>•</span>
+                <span>{{ j.created_at.strftime('%b %d, %Y') if j.created_at else 'recently' }}</span>
+                {% if j.experience_level %}
+                  <span>•</span>
+                  <span>{{ j.experience_level|capitalize }}</span>
+                {% endif %}
+              </div>
+
+              <!-- Description preview -->
+              <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-5); line-height: var(--leading-relaxed); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                {{ j.description }}
+              </p>
+
+              <!-- Skills Badges -->
+              {% if j.required_skills and j.required_skills|length > 0 %}
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-1); margin-bottom: var(--space-6);">
+                  {% for s in j.required_skills[:4] %}
+                    <a href="{{ url_for('jobs.list_jobs', skill=s) }}" class="chip-toggle" style="font-size: 0.72rem; padding: 2px 8px; text-decoration: none; min-height: 24px;">
+                      {{ s }}
+                    </a>
+                  {% endfor %}
+                  {% if j.required_skills|length > 4 %}
+                    <span style="font-size: 0.72rem; color: var(--text-muted); align-self: center;">+{{ j.required_skills|length - 4 }}</span>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- Bottom Card Actions (Zero Emojis: Lucide Users SVG) -->
+            <div style="border-top: 1px solid var(--border); padding-top: var(--space-4); display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: var(--text-xs); color: var(--text-secondary); display: inline-flex; align-items: center; gap: 4px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <strong>{{ j.proposals_count }}</strong> proposal{{ 's' if j.proposals_count != 1 else '' }}
+              </span>
+
+              <div style="display: flex; gap: var(--space-2);">
+                <a href="{{ url_for('jobs.view_job', job_id=j._id) }}" class="btn btn-outline btn-sm">
+                  View
+                </a>
+                {% if session.get('role') == 'freelancer' %}
+                  <a href="{{ url_for('jobs.apply_job', job_id=j._id) }}" class="btn btn-primary btn-sm">
+                    Apply
+                  </a>
+                {% elif not session.get('user_id') %}
+                  <a href="{{ url_for('jobs.apply_job', job_id=j._id) }}" class="btn btn-primary btn-sm">
+                    Apply
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Pagination -->
+      {% if total_pages > 1 %}
+        <div style="display: flex; justify-content: center; align-items: center; gap: var(--space-2); margin-top: var(--space-6);">
+          {% if page > 1 %}
+            <a href="{{ url_for('jobs.list_jobs', page=page-1, q=q, category=selected_category, budget_type=selected_budget_type, min_budget=min_budget, max_budget=max_budget, sort=sort_by) }}" class="btn btn-outline btn-sm">
+              &larr; Prev
+            </a>
+          {% endif %}
+
+          <span style="font-size: var(--text-sm); color: var(--text-secondary); padding: 0 var(--space-3);">
+            Page <strong>{{ page }}</strong> of <strong>{{ total_pages }}</strong>
+          </span>
+
+          {% if page < total_pages %}
+            <a href="{{ url_for('jobs.list_jobs', page=page+1, q=q, category=selected_category, budget_type=selected_budget_type, min_budget=min_budget, max_budget=max_budget, sort=sort_by) }}" class="btn btn-outline btn-sm">
+              Next &rarr;
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+    {% else %}
+      <!-- Empty State (No emojis, Lucide search SVG) -->
+      <div style="text-align: center; padding: var(--space-16) var(--space-4); background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius-lg); max-width: 600px; margin: 0 auto;">
+        <div style="width: 48px; height: 48px; margin: 0 auto var(--space-3); color: var(--text-muted);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <h2 style="font-size: var(--text-xl); font-weight: 700; color: var(--text-primary); margin-bottom: var(--space-2);">
+          No matching jobs found
+        </h2>
+        <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-6);">
+          We couldn't find any open jobs matching your search criteria. Try removing filters or searching for different keywords.
+        </p>
+        <a href="{{ url_for('jobs.list_jobs') }}" class="btn btn-primary">
+          View All Open Projects
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}
